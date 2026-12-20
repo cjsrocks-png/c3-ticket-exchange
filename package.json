@@ -1,0 +1,25 @@
+{
+  "name": "scratch-2026-12-17-3400f3",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "hardhat test",
+    "chain": "FORK_URL=https://sepolia-rollup.arbitrum.io/rpc hardhat node --port 8545",
+    "demo": "bash scripts/demo-setup.sh",
+    "site": "python3 -m http.server 5173 --bind 127.0.0.1 --directory site"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@artblocks/abx-cli": "^0.17.1",
+    "@nomicfoundation/hardhat-chai-matchers": "^2.1.2",
+    "@nomicfoundation/hardhat-ethers": "^3.1.4",
+    "@openzeppelin/contracts": "^5.6.1",
+    "chai": "^4.5.0",
+    "ethers": "^6.17.0",
+    "hardhat": "^2.30.0"
+  }
+}

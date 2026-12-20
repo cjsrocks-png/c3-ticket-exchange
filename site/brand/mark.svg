@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Original C³ monogram for the class project. -->
+  <rect width="64" height="64" rx="14" fill="#0A2240"/>
+  <rect x="3" y="3" width="58" height="58" rx="11" fill="none" stroke="#B9D9EB" stroke-opacity=".5" stroke-width="1.5"/>
+  <text x="27" y="44" font-family="Georgia,serif" font-size="34" font-weight="700" fill="#ffffff" text-anchor="middle">C</text>
+  <text x="45" y="28" font-family="Georgia,serif" font-size="17" font-weight="700" fill="#B9D9EB" text-anchor="middle">3</text>
+</svg>

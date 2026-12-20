@@ -1,0 +1,23 @@
+# dependencies and build output
+node_modules/
+artifacts/
+cache/
+.DS_Store
+.env
+.env.*
+
+# local tooling and agent files
+.abx-self-host/
+.claude/
+.agents/
+ticket-art/
+ticket-attributes.json
+
+# deck: keep only the finished deck, PDF and video
+deck/*
+!deck/CBS_Ticket_Exchange.pptx
+!deck/CBS_Ticket_Exchange.pdf
+!deck/video/
+deck/video/*
+!deck/video/CBS_Ticket_Exchange_Infomercial.mp4
+deploy/

@@ -1,0 +1,1 @@
+Object.assign(window.C3_CONFIG.networks.local, { ticket: "0xeEd7A4Da55Ee1E44a492b4692a00D72D137051a4", exchange: "0xeeB87AcfaA0F42C3C899C761c3e2d1de23d54C0A", usdc: "0xB8A4Dd27754D19d187359aeBC3C0172Cf4455137", fromBlock: 339167775 });

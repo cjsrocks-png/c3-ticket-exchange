@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C³ · Campus Ticket Exchange</title>
+<link rel="icon" href="brand/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0A2240; --navy-2:#13305a; --navy-3:#1c3d6e; --blue:#B9D9EB; --blue-2:#dcecf5; --blue-ink:#2a6a9c;
+  --ink:#0b1526; --ink-2:#3b4a60; --muted:#6b7a90; --line:#e5eaf1; --line-2:#eef2f7; --paper:#f7f9fc; --white:#fff;
+  --green:#16794f; --green-bg:#e8f6ef; --red:#b42318; --red-bg:#fdecea; --amber:#9a5b00; --amber-bg:#fff5e6;
+  --serif:"Fraunces", Georgia, "Times New Roman", serif; --sans:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --r:16px; --shadow:0 1px 2px rgba(10,34,64,.06), 0 8px 24px rgba(10,34,64,.06); --shadow-lg:0 24px 60px rgba(10,34,64,.22);
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;font-size:15px;line-height:1.5}
+a{color:var(--blue-ink)} img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;font-weight:600;font-size:14px;transition:transform .08s, background .15s, box-shadow .15s;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--navy);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.08) inset}
+.btn-primary:hover{background:var(--navy-3)}
+.btn-light{background:var(--blue);color:var(--navy)} .btn-light:hover{background:#cfe5f1}
+.btn-ghost{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1px var(--line)} .btn-ghost:hover{box-shadow:inset 0 0 0 1px #c8d3e1}
+.btn-sm{height:34px;padding:0 14px;font-size:13px}
+.btn[disabled]{opacity:.4;cursor:not-allowed;transform:none}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(10,34,64,.97);backdrop-filter:saturate(1.4) blur(8px);color:#fff;border-bottom:1px solid rgba(185,217,235,.14)}
+.top-in{max-width:1200px;margin:0 auto;padding:0 28px;height:68px;display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.brand img{width:38px;height:38px;border-radius:9px}
+.brand .t1{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:.2px;line-height:1.1}
+.brand .t2{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:var(--blue);margin-top:2px}
+.nav{display:flex;gap:4px;margin-left:8px}
+.brand .t1,.brand .t2,.nav button,.persona button{white-space:nowrap}
+@media (max-width:1380px){#bal{display:none}.persona button{padding:0 10px}.persona button .dot{display:none}.nav button{padding:0 11px}}
+.nav button{height:36px;padding:0 14px;border-radius:999px;color:#c9d7e6;font-weight:500;font-size:14px}
+.nav button:hover{color:#fff;background:rgba(255,255,255,.06)}
+.nav button.on{color:var(--navy);background:var(--blue)}
+.top .grow{flex:1}
+.who{display:flex;align-items:center;gap:10px}
+.persona{display:flex;background:rgba(255,255,255,.07);border-radius:999px;padding:3px;gap:2px}
+.persona button{white-space:nowrap;height:32px;padding:0 12px;border-radius:999px;font-size:13px;color:#c9d7e6;display:flex;align-items:center;gap:7px}
+.persona button .dot{width:8px;height:8px;border-radius:50%}
+.persona button.on{background:#fff;color:var(--navy);font-weight:600}
+.bal{white-space:nowrap;font-size:12.5px;color:#c9d7e6;text-align:right;line-height:1.35}
+.bal b{color:#fff;font-weight:600;font-size:14px}
+
+/* hero */
+.hero{background:radial-gradient(1200px 400px at 80% -10%, rgba(185,217,235,.22), transparent 60%), linear-gradient(180deg,var(--navy) 0%, #0d2a4f 100%);color:#fff;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(185,217,235,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(185,217,235,.06) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,rgba(0,0,0,.7),transparent 85%);pointer-events:none}
+.hero-in{max-width:1200px;margin:0 auto;padding:56px 28px 64px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;position:relative;z-index:1}
+.eyebrow{font-size:12px;letter-spacing:2.6px;text-transform:uppercase;color:var(--blue);font-weight:600}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:54px;line-height:1.04;letter-spacing:-.8px;margin:14px 0 16px}
+.hero h1 em{font-style:italic;color:var(--blue)}
+.hero p.lead{font-size:17px;color:#cfdbe8;max-width:520px;margin:0 0 26px}
+.stats{display:flex;gap:34px;margin-top:30px}
+.stat .n{font-family:var(--serif);font-size:30px;font-weight:600}
+.stat .l{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#9fb4ca}
+.hero-art{position:relative;height:320px}
+.hero-art img{position:absolute;width:420px;border-radius:14px;box-shadow:var(--shadow-lg)}
+.hero-art img:nth-child(1){right:60px;top:10px;transform:rotate(-7deg);opacity:.75}
+.hero-art img:nth-child(2){right:20px;top:70px;transform:rotate(3deg);opacity:.9}
+.hero-art img:nth-child(3){right:90px;top:130px;transform:rotate(-1deg)}
+
+/* demo strip */
+.demo{background:#fff;border-bottom:1px solid var(--line)}
+.demo-in{max-width:1200px;margin:0 auto;padding:14px 28px;display:flex;gap:14px;align-items:stretch;flex-wrap:wrap}
+.demo-tag{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);font-weight:600;padding-right:8px}
+.demo-tag .live{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.15)}
+.wallet-chip{flex:1;min-width:230px;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;transition:box-shadow .15s}
+.wallet-chip.on{box-shadow:inset 0 0 0 2px var(--navy);background:#fff}
+.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;flex:none}
+.wallet-chip .nm{font-weight:600;font-size:14px}
+.wallet-chip .sub{font-size:12px;color:var(--muted)}
+.wallet-chip .amt{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums}
+.wallet-chip .amt b{display:block;font-size:16px}
+.delta{font-size:12px;font-weight:600;border-radius:6px;padding:1px 6px;margin-left:6px;opacity:0;transition:opacity .3s}
+.delta.show{opacity:1} .delta.up{color:var(--green);background:var(--green-bg)} .delta.down{color:var(--red);background:var(--red-bg)}
+
+/* layout */
+main{max-width:1200px;margin:0 auto;padding:40px 28px 90px;display:grid;grid-template-columns:1fr 300px;gap:36px}
+.section-h{display:flex;align-items:end;gap:16px;margin-bottom:20px}
+.section-h h2{font-family:var(--serif);font-weight:600;font-size:30px;letter-spacing:-.3px;margin:0}
+.section-h p{margin:4px 0 0;color:var(--muted);font-size:14.5px;max-width:620px}
+.section-h .grow{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;isolation:isolate;display:flex;flex-direction:column;transition:transform .15s, box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(10,34,64,.06),0 16px 40px rgba(10,34,64,.10)}
+.card .art{background:var(--line-2);aspect-ratio:2/1;position:relative;overflow:visible}
+.card .art img{border-radius:var(--r) var(--r) 0 0}
+.card .art img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;bottom:-12px;left:16px;z-index:2;font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--navy);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.badge.green{background:var(--green);color:#fff} .badge.amber{background:var(--amber-bg);color:var(--amber)} .badge.red{background:var(--red);color:#fff}
+.card .body{padding:22px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{margin:0;font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:-.1px}
+.meta{color:var(--muted);font-size:13px;line-height:1.45}
+.row{display:flex;align-items:center;gap:10px}
+.row .grow{flex:1}
+.price{font-family:var(--serif);font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.price small{font-family:var(--sans);font-size:12px;color:var(--muted);font-weight:500;margin-left:4px}
+.queue .body{gap:12px}
+.qstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--line-2);border-radius:12px;padding:12px 6px;text-align:center}
+.qstats b{display:block;font-size:20px;font-variant-numeric:tabular-nums;color:var(--navy)} .qstats span{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.qnote{font-size:13px;color:var(--ink-2);min-height:36px}
+.qnote.me{color:var(--navy);font-weight:600}
+.subhead{font-family:var(--serif);font-size:20px;margin:34px 0 14px}
+.wallet-chip.club{cursor:default;background:linear-gradient(180deg,#f6f9fc,#fff)}
+.save{font-size:12px;font-weight:600;color:var(--green);background:var(--green-bg);padding:2px 8px;border-radius:999px}
+.meter{height:5px;border-radius:5px;background:var(--line-2);overflow:hidden}
+.meter>div{height:100%;background:linear-gradient(90deg,var(--blue-ink),var(--navy))}
+.empty{grid-column:1/-1;text-align:center;padding:44px 20px;border-radius:var(--r);background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--muted)}
+.empty .big{font-family:var(--serif);font-size:20px;color:var(--ink);margin-bottom:6px}
+.pill{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--blue-2);color:var(--navy)}
+.pill.amber{background:var(--amber-bg);color:var(--amber)} .pill.green{background:var(--green-bg);color:var(--green)} .pill.gray{background:var(--line-2);color:var(--ink-2)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{height:34px;padding:0 14px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:13px;font-weight:500;color:var(--ink-2)}
+.chip.on{background:var(--navy);color:#fff;box-shadow:none}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* activity */
+aside{position:sticky;top:92px;align-self:start}
+.panel{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
+.panel h4{margin:0 0 4px;font-family:var(--serif);font-size:18px;font-weight:600}
+.panel .sub{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.feed{list-style:none;margin:0;padding:0;max-height:62vh;overflow:auto}
+.feed li{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line-2);font-size:13px;line-height:1.4;animation:fadein .4s ease}
+.feed li:first-child{border-top:0}
+.feed .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none;font-size:13px}
+.feed .t{color:var(--muted);font-size:11.5px;margin-top:2px}
+@keyframes fadein{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* door */
+.door{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.scanbox{background:var(--navy);border-radius:var(--r);aspect-ratio:4/3;position:relative;overflow:hidden;display:grid;place-items:center;color:#cfdbe8;text-align:center}
+.scanbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scanbox .frame{position:absolute;inset:18%;border:2px solid rgba(185,217,235,.8);border-radius:18px;box-shadow:0 0 0 999px rgba(10,34,64,.35)}
+.scanbox .laser{position:absolute;left:18%;right:18%;height:2px;background:var(--blue);box-shadow:0 0 12px var(--blue);animation:scan 2s ease-in-out infinite;top:20%}
+@keyframes scan{50%{top:78%}}
+.verdict{border-radius:var(--r);padding:22px;background:#fff;box-shadow:var(--shadow);min-height:100%}
+.verdict.ok{box-shadow:inset 0 0 0 2px #7fd1a8, var(--shadow);background:linear-gradient(180deg,var(--green-bg),#fff 40%)}
+.verdict.bad{box-shadow:inset 0 0 0 2px #f2a39b, var(--shadow);background:linear-gradient(180deg,var(--red-bg),#fff 40%)}
+.verdict .big{font-family:var(--serif);font-size:30px;font-weight:600;margin:2px 0 6px}
+.checks{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px;font-size:13.5px}
+.checks li{display:flex;gap:8px;align-items:flex-start}
+.checks .y{color:var(--green);font-weight:700} .checks .n{color:var(--red);font-weight:700}
+textarea{width:100%;font:inherit;font-size:12.5px;border-radius:10px;border:1px solid var(--line);padding:10px;resize:vertical;min-height:64px;font-family:ui-monospace,Menlo,monospace}
+
+/* modal */
+.scrim{position:fixed;inset:0;background:rgba(6,18,36,.55);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.scrim.show{display:flex;animation:fadein .2s ease}
+.modal{background:#fff;border-radius:22px;box-shadow:var(--shadow-lg);width:min(560px,100%);max-height:92vh;overflow:auto;position:relative}
+.modal .hd{padding:22px 24px 0}
+.modal .hd h3{font-family:var(--serif);font-weight:600;font-size:26px;margin:4px 0 2px;letter-spacing:-.2px}
+.modal .bd{padding:18px 24px 24px}
+.modal .x{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--line-2);font-size:18px;color:var(--ink-2)}
+.ticket-hero{border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(10,34,64,.2);transform:perspective(900px) rotateX(4deg);animation:reveal .7s cubic-bezier(.2,.9,.2,1.2)}
+@keyframes reveal{from{opacity:0;transform:perspective(900px) rotateX(35deg) translateY(30px) scale(.92)}to{opacity:1}}
+.proof{margin-top:16px;border-radius:12px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);padding:4px 14px}
+.proof .pr{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13.5px}
+.proof .pr:first-child{border-top:0}
+.proof .k{color:var(--muted);width:130px;flex:none}
+.proof .v{font-weight:600;word-break:break-all}
+.ok-dot{color:var(--green)}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-size:13px;font-weight:600;color:var(--ink-2)}
+.input{height:46px;border-radius:12px;border:1px solid var(--line);padding:0 14px;font:inherit;font-size:16px;width:100%}
+.input:focus{outline:none;border-color:var(--blue-ink);box-shadow:0 0 0 4px rgba(42,106,156,.12)}
+.money{position:relative} .money span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600} .money .input{padding-left:28px;font-family:var(--serif);font-size:22px;font-weight:600}
+.quick{display:flex;gap:8px;flex-wrap:wrap}
+.qr{display:grid;place-items:center;gap:10px;padding:8px 0}
+.qr img{width:260px;height:260px;image-rendering:pixelated;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line)}
+.ring{font-size:12.5px;color:var(--muted)}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:500;z-index:60;box-shadow:var(--shadow-lg);transition:all .25s;max-width:90vw;display:flex;gap:10px;align-items:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+#toast.bad{background:var(--red)} #toast.ok{background:var(--green)}
+.spinner{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+footer .in{max-width:1200px;margin:0 auto;padding:22px 28px;display:flex;gap:16px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media (max-width:1120px){.bal{display:none}}
+@media (max-width:980px){main{grid-template-columns:1fr}aside{position:static}.hero-in{grid-template-columns:1fr}.hero-art{display:none}.door{grid-template-columns:1fr}
+  .top-in{height:auto;flex-wrap:wrap;padding:12px 20px;gap:12px}.nav{order:3;width:100%;margin:0;overflow-x:auto}.hero h1{font-size:42px}.hero-in{padding:40px 20px 48px}main{padding:28px 20px 70px}}
+@media (max-width:560px){.brand .t1{font-size:15px}.persona button{padding:0 9px;font-size:12px}.persona button .dot{display:none}.stats{gap:22px}}
+
+/* C³ additions */
+.persona-sel{height:34px;border-radius:999px;border:0;padding:0 34px 0 14px;font:inherit;font-size:13px;font-weight:600;color:var(--navy);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%230A2240' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;-webkit-appearance:none;appearance:none;cursor:pointer}
+.demo-in{flex-direction:column}
+.demo-row{display:flex;gap:12px;flex-wrap:wrap;width:100%;align-items:stretch}
+.demo-row .demo-tag{min-width:118px}
+.wallet-chip.small{flex:1;min-width:190px;padding:8px 12px}
+.wallet-chip.small .nm{font-size:13px} .wallet-chip.small .amt b{font-size:14px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+.tbl td .avatar{display:inline-grid;vertical-align:middle;margin-right:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{background:var(--line-2);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font-family:var(--serif);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--navy)}
+.kpi span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.dash-card{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:20px;margin-bottom:18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+select.input{background:#fff}
+.tier-row{display:grid;grid-template-columns:110px 1fr 1fr;gap:8px;margin-bottom:8px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.badge-card{background:#fff;border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.badge-card .body{padding:10px 14px 12px}
+.seg{display:inline-flex;background:var(--line-2);border-radius:999px;padding:3px;flex:none}
+.seg button{height:32px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.seg button.on{background:#fff;color:var(--navy);box-shadow:var(--shadow)}
+.card .chips .pill{font-size:11.5px}
+@media (max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#" data-go="events"><img id="logo" alt=""><div><div class="t1" id="product"></div><div class="t2" id="tagline"></div></div></a>
+    <nav class="nav" id="nav">
+      <button data-tab="events" class="on">Events</button>
+      <button data-tab="market">Marketplace</button>
+      <button data-tab="wallet">My Tickets</button>
+      <button data-tab="door">Door</button>
+      <button data-tab="dash" id="dashNav" hidden>Club dashboard</button>
+      <button data-tab="osa" id="osaNav" hidden>OSA</button>
+    </nav>
+    <div class="grow"></div>
+    <div class="who">
+      <div class="bal" id="bal"></div>
+      <select class="persona-sel" id="personaSel" hidden aria-label="Demo wallet"></select>
+      <button class="btn btn-light btn-sm" id="connectBtn" hidden>Connect wallet</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="hero-in">
+    <div>
+      <div class="eyebrow">Starting at Columbia Business School · on Arbitrum</div>
+      <h1>One campus marketplace.<br><em>No middleman.</em></h1>
+      <p class="lead">Clubs launch their own NFT tickets. Students buy, resell at or below face value through a fair first-come line, and keep a Proof-of-Attendance badge after the event. A smart contract holds the ticket, swaps it for payment in one step, and enforces the rules.</p>
+      <div class="actions">
+        <button class="btn btn-light" data-go="events">Browse events</button>
+        <button class="btn btn-ghost" style="background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)" data-go="market">Marketplace</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="n" id="stIssued">–</div><div class="l">Tickets issued</div></div>
+        <div class="stat"><div class="n" id="stListed">–</div><div class="l">On resale</div></div>
+        <div class="stat"><div class="n" id="stBadges">–</div><div class="l">Badges earned</div></div>
+      </div>
+    </div>
+    <div class="hero-art" id="heroArt"></div>
+  </div>
+</section>
+
+<div class="demo" id="demo" hidden><div class="demo-in" id="demoIn"></div></div>
+
+<main>
+  <div>
+    <section id="tab-events">
+      <div class="section-h"><div><h2>Upcoming events</h2><p>Every event is issued by an OSA-approved club, straight into its own treasury. Prices are in USDC, one ticket per event per wallet, and each club decides who can buy.</p></div></div>
+      <div class="grid" id="eventsGrid"></div>
+    </section>
+
+    <section id="tab-market" hidden>
+      <div class="section-h"><div><h2>Marketplace</h2><p>Resale runs on a first-come, first-served line for each event. Join with a refundable deposit equal to the most you'd pay. The next ticket listed goes to whoever has waited longest and offered enough, at the seller's price. Sellers never choose who buys, and payment and ticket swap in one transaction.</p></div></div>
+      <div class="chips" id="filters" style="margin-bottom:18px"></div>
+      <div class="grid" id="queueGrid"></div>
+      <h3 class="subhead">Tickets listed now</h3>
+      <div class="grid" id="marketGrid"></div>
+    </section>
+
+    <section id="tab-wallet" hidden>
+      <div class="section-h"><div><h2>My tickets</h2><p>Show your entry pass at the door, check yourself in at free events, or list a ticket you can't use. Tickets only change hands through the resale line, so there are no side deals.</p></div></div>
+      <div class="grid" id="walletGrid"></div>
+      <div class="section-h" style="margin-top:36px"><div><h2 style="font-size:22px">Listed for resale</h2><p>The exchange holds a listed ticket until the next eligible student in line takes it, or you cancel.</p></div></div>
+      <div class="grid" id="myListGrid"></div>
+      <div class="section-h" style="margin-top:36px"><div><h2 style="font-size:22px">Proof-of-Attendance badges</h2><p id="badgeSub">After check-in, a ticket can never be moved or used again. It stays in your wallet as a permanent badge.</p></div></div>
+      <div class="badges" id="badgeGrid"></div>
+    </section>
+
+    <section id="tab-door" hidden>
+      <div class="section-h"><div class="grow"><h2>Door</h2><p>Paid or exclusive events: scan a guest's entry pass, signed by their wallet and valid for 60 seconds. Free or high-volume events: show the venue screen and students check themselves in.</p></div>
+        <div class="seg" id="doorSeg"><button data-mode="scan" class="on">Scan passes</button><button data-mode="venue">Venue screen</button></div></div>
+      <div class="door" id="doorScan">
+        <div>
+          <div class="scanbox" id="scanbox"><div id="scanIdle"><div style="font-family:var(--serif);font-size:22px;color:#fff">Ready to scan</div><div style="font-size:13px;margin-top:4px">Point the camera at a guest's pass</div></div></div>
+          <div class="actions" style="margin-top:12px">
+            <button class="btn btn-primary" id="camBtn">Start camera</button>
+            <button class="btn btn-ghost" id="demoScanBtn" hidden>Scan the pass on screen</button>
+          </div>
+          <div class="field" style="margin-top:14px"><label for="paste">Or paste a pass code</label><textarea id="paste" placeholder="C3X1|…"></textarea><div><button class="btn btn-ghost btn-sm" id="pasteBtn">Check code</button></div></div>
+        </div>
+        <div class="verdict" id="verdict"><div class="eyebrow" style="color:var(--muted)">Result</div><div class="big">Waiting for a pass</div><div class="meta">The result shows here: who holds the ticket, whether the signature matches, and whether it has already been used.</div></div>
+      </div>
+      <div id="doorVenue" hidden></div>
+    </section>
+
+    <section id="tab-dash" hidden>
+      <div class="section-h"><div class="grow"><h2 id="dashTitle">Club dashboard</h2><p>Your events, live from the chain: sales against capacity, money into your treasury, resale royalties, the resale line, and RSVPs against actual check-ins. Settings are on-chain and visible to everyone.</p></div>
+        <button class="btn btn-primary" id="newEventBtn">Create event</button></div>
+      <div id="dashBody"></div>
+    </section>
+
+    <section id="tab-osa" hidden>
+      <div class="section-h"><div><h2>Office of Student Affairs</h2><p>The school's role stays small: approve clubs as issuers, and grant soulbound credentials (CBS student, MBA student, alumni, club member). Credentials can't be transferred. Everything else is up to each club.</p></div></div>
+      <div id="osaBody"></div>
+    </section>
+  </div>
+
+  <aside>
+    <div class="panel">
+      <h4>Live activity</h4>
+      <div class="sub">Read straight from the exchange contract</div>
+      <ul class="feed" id="feed"></ul>
+    </div>
+  </aside>
+</main>
+
+<footer><div class="in"><span id="foot"></span><span class="grow" style="flex:1"></span><span>Class project · test network · USDC here has no real value · not audited</span></div></footer>
+
+<div class="scrim" id="scrim"><div class="modal" id="modal"></div></div>
+<div id="toast"></div>
+
+<script>document.write('<script src="config.js?v=' + Date.now() + '"><\/script><script src="config.local.js?v=' + Date.now() + '" onerror="void 0"><\/script>');</script>
+<script type="module">
+import { createPublicClient, createWalletClient, custom, http, formatUnits, parseUnits, getAddress, isAddress, defineChain, verifyMessage, decodeEventLog, keccak256, encodeAbiParameters, parseAbiParameters } from "https://esm.sh/viem@2.21.0";
+import { privateKeyToAccount } from "https://esm.sh/viem@2.21.0/accounts";
+import QRCode from "https://esm.sh/qrcode@1.5.4";
+import jsQR from "https://esm.sh/jsqr@1.4.0";
+
+const CFG = window.C3_CONFIG;
+const netKey = new URLSearchParams(location.search).get("net") || CFG.network;
+const NET = CFG.networks[netKey];
+const EX = NET.exchange;
+const DEMO = (NET.demo || []).map((d) => ({ ...d, account: privateKeyToAccount(d.key) }));
+const PLATFORM = NET.platform?.address;
+const chain = defineChain({ id: NET.chainId, name: NET.name, nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 }, rpcUrls: { default: { http: [NET.rpc] } } });
+const pub = createPublicClient({ chain, transport: http(NET.rpc), pollingInterval: 500 });
+const $ = (id) => document.getElementById(id);
+$("logo").src = CFG.brand.logo; $("product").textContent = CFG.brand.product; $("tagline").textContent = CFG.brand.tagline;
+$("foot").textContent = `${CFG.brand.product} ${CFG.brand.tagline} · pilot at ${CFG.brand.school} · ${NET.name}`;
+
+// ------------------------------------------------------------------ ABIs
+const E = (n, inputs = []) => ({ type: "error", name: n, inputs });
+const F = (name, inputs, outputs = [], view = true) => ({ type: "function", name, stateMutability: view ? "view" : "nonpayable", inputs: inputs.map((t) => (typeof t === "string" ? { type: t } : t)), outputs: outputs.map((t) => (typeof t === "string" ? { type: t } : t)) });
+const EVCFG = { name: "e", type: "tuple", components: [["issuer","address"],["capacity","uint32"],["sold","uint32"],["checkedIn","uint32"],["floorBps","uint16"],["transferDeadline","uint64"],["audience","uint256"],["open","bool"],["cancelled","bool"],["selfCheckIn","bool"],["theme","uint8"],["title","string"],["venue","string"],["when","string"],["tag","string"]].map(([name, type]) => ({ name, type })) };
+const TIER = [["price","uint128"],["until","uint32"],["endsAt","uint64"]].map(([name, type]) => ({ name, type }));
+const EVIN = { type: "tuple", components: [["capacity","uint32"],["floorBps","uint16"],["transferDeadline","uint64"],["audience","uint256"],["selfCheckIn","bool"],["theme","uint8"],["title","string"],["venue","string"],["when","string"],["tag","string"]].map(([name, type]) => ({ name, type })) };
+const ERRS = ["SaleClosed","SoldOut","HoldLimit","NotEligible","AboveCap","BelowFloor","NotActive","NotSeller","NotHolder","NotOfficial","AlreadyUsed","AlreadyWaiting","NotWaiting","NotStaff","NotTicket","NotIssuer","TransfersLocked","TransferWindowClosed","EventIsCancelled","Voided","SelfCheckInOff","BadVenueCode","BadInput"];
+const exAbi = [
+  F("eventCount", [], ["uint256"]),
+  F("eventInfo", ["uint256"], [EVCFG, { name: "tiers", type: "tuple[]", components: TIER }]),
+  F("currentTier", ["uint256"], [{ name: "found", type: "bool" }, { name: "index", type: "uint256" }, { name: "price", type: "uint256" }]),
+  F("maxFace", ["uint256"], ["uint256"]),
+  F("eventTokens", ["uint256"], ["uint256[]"]),
+  F("eligible", ["address", "uint256"], ["bool"]),
+  F("issuers", ["address"], ["bool"]), F("issuerName", ["address"], ["string"]), F("credentials", ["address"], ["uint256"]),
+  F("attendance", ["address"], ["uint256"]), F("staff", ["address"], ["bool"]), F("owner", [], ["address"]),
+  F("platformFeeBps", [], ["uint256"]), F("royaltyBps", [], ["uint256"]),
+  F("tickets", ["uint256"], [["eventId","uint64"],["serial","uint32"],["issuedAt","uint64"],["originalBuyer","address"],["checkedIn","bool"],["face","uint128"],["voided","bool"]].map(([name, type]) => ({ name, type }))),
+  F("listingCount", [], ["uint256"]),
+  F("activeListings", ["uint256", "uint256"], [{ name: "ids", type: "uint256[]" }, { name: "out", type: "tuple[]", components: [{ name: "seller", type: "address" }, { name: "tokenId", type: "uint256" }, { name: "price", type: "uint256" }, { name: "active", type: "bool" }] }]),
+  F("ticketsOf", ["address", "uint256", "uint256"], ["uint256[]"]),
+  F("waiting", ["uint256"], ["uint256"]), F("waitlistPosition", ["uint256", "address"], ["uint256"]), F("waitlistDeposit", ["uint256", "address"], ["uint256"]),
+  F("buyPrimary", ["uint256"], ["uint256"], false), F("list", ["uint256", "uint256"], ["uint256"], false), F("cancel", ["uint256"], [], false),
+  F("joinWaitlist", ["uint256", "uint256"], ["bool"], false), F("leaveWaitlist", ["uint256"], [], false),
+  F("checkIn", ["uint256", "address"], [], false), F("selfCheckIn", ["uint256", "uint64", "bytes"], [], false),
+  F("createEvent", [EVIN, { type: "tuple[]", components: TIER }], ["uint256"], false),
+  F("setSaleOpen", ["uint256", "bool"], [], false), F("cancelEvent", ["uint256"], [], false),
+  F("setIssuer", ["address", "bool", "string"], [], false), F("setCredentials", ["address[]", "uint256"], [], false),
+  { type:"event", name:"EventCreated", inputs:[{name:"eventId",type:"uint256",indexed:true},{name:"issuer",type:"address",indexed:true},{name:"title",type:"string"},{name:"capacity",type:"uint32"}]},
+  { type:"event", name:"SaleOpen", inputs:[{name:"eventId",type:"uint256",indexed:true},{name:"open",type:"bool"}]},
+  { type:"event", name:"EventCancelled", inputs:[{name:"eventId",type:"uint256",indexed:true},{name:"refunded",type:"uint256"}]},
+  { type:"event", name:"Refunded", inputs:[{name:"tokenId",type:"uint256",indexed:true},{name:"holder",type:"address",indexed:true},{name:"amount",type:"uint256"}]},
+  { type:"event", name:"IssuerSet", inputs:[{name:"issuer",type:"address",indexed:true},{name:"ok",type:"bool"},{name:"name",type:"string"}]},
+  { type:"event", name:"CredentialsSet", inputs:[{name:"wallet",type:"address",indexed:true},{name:"bits",type:"uint256"}]},
+  { type:"event", name:"TicketIssued", inputs:[{name:"tokenId",type:"uint256",indexed:true},{name:"eventId",type:"uint256",indexed:true},{name:"serial",type:"uint32"},{name:"buyer",type:"address",indexed:true},{name:"paid",type:"uint256"},{name:"platformFee",type:"uint256"}]},
+  { type:"event", name:"Listed", inputs:[{name:"listingId",type:"uint256",indexed:true},{name:"tokenId",type:"uint256",indexed:true},{name:"seller",type:"address",indexed:true},{name:"price",type:"uint256"}]},
+  { type:"event", name:"Cancelled", inputs:[{name:"listingId",type:"uint256",indexed:true},{name:"tokenId",type:"uint256",indexed:true}]},
+  { type:"event", name:"Sold", inputs:[{name:"listingId",type:"uint256",indexed:true},{name:"tokenId",type:"uint256",indexed:true},{name:"seller",type:"address"},{name:"buyer",type:"address",indexed:true},{name:"price",type:"uint256"},{name:"fee",type:"uint256"}]},
+  { type:"event", name:"WaitlistJoined", inputs:[{name:"eventId",type:"uint256",indexed:true},{name:"buyer",type:"address",indexed:true},{name:"deposit",type:"uint256"},{name:"position",type:"uint256"}]},
+  { type:"event", name:"WaitlistLeft", inputs:[{name:"eventId",type:"uint256",indexed:true},{name:"buyer",type:"address",indexed:true},{name:"refund",type:"uint256"}]},
+  { type:"event", name:"CheckedIn", inputs:[{name:"tokenId",type:"uint256",indexed:true},{name:"holder",type:"address",indexed:true},{name:"by",type:"address",indexed:true}]},
+  ...ERRS.map((n) => E(n)),
+  E("ERC20InsufficientBalance",[{type:"address"},{type:"uint256"},{type:"uint256"}]), E("ERC20InsufficientAllowance",[{type:"address"},{type:"uint256"},{type:"uint256"}]),
+  E("ECDSAInvalidSignature"), E("ECDSAInvalidSignatureLength",[{type:"uint256"}]), E("OwnableUnauthorizedAccount",[{type:"address"}]),
+];
+const erc20Abi = [F("balanceOf", ["address"], ["uint256"]), F("allowance", ["address", "address"], ["uint256"]), F("approve", ["address", "uint256"], ["bool"], false), F("faucet", [], [], false), E("TooSoon")];
+const ticketAbi = [F("ownerOf", ["uint256"], ["address"]), F("tokenURI", ["uint256"], ["string"]), F("nextTokenId", [], ["uint256"]), F("isApprovedForAll", ["address", "address"], ["bool"]), F("setApprovalForAll", ["address", "bool"], [], false), ...exAbi.filter((x) => x.type === "error")];
+const read = (address, abi, functionName, args = []) => pub.readContract({ address, abi, functionName, args });
+const rx = (fn, args = []) => read(EX, exAbi, fn, args);
+const readTicket = async (id) => { const [eventId, serial, issuedAt, originalBuyer, checkedIn, face, voided] = await rx("tickets", [BigInt(id)]); return { eventId: Number(eventId), serial, issuedAt, originalBuyer, checkedIn, face, voided }; };
+const FEED_EVENTS = ["EventCreated", "TicketIssued", "Listed", "Cancelled", "Sold", "WaitlistJoined", "WaitlistLeft", "CheckedIn", "EventCancelled", "IssuerSet"];
+const exLogs = (r) => r.logs.filter((l) => same(l.address, EX)).map((l) => { try { return decodeEventLog({ abi: exAbi, data: l.data, topics: l.topics }); } catch { return null; } }).filter(Boolean);
+
+// ------------------------------------------------------------------ helpers
+const usd = (v) => { const n = Number(formatUnits(v, 6)); const d = Number.isInteger(n) ? 0 : 2; return "$" + n.toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d }); };
+const usdOrFree = (v) => (v === 0n ? "Free" : usd(v));
+const short = (a) => a.slice(0, 6) + "…" + a.slice(-4);
+const num = (s) => "#" + String(s).padStart(3, "0");
+const same = (a, b) => a && b && a.toLowerCase() === b.toLowerCase();
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const ACRO = ["CBS", "MBA", "HBS", "NYC", "OSA", "USA", "RSVP", "Q"];
+const cap1 = (w) => (ACRO.includes(w.replace(/[^A-Z]/g, "")) && /^[A-Z]+$/.test(w.replace(/[^A-Za-z]/g, "")) ? w : w.charAt(0) + w.slice(1).toLowerCase());
+const nice = (t) => String(t).split(" ").map(cap1).join(" ");
+const niceWhen = (t) => String(t).split(" ").map((w) => (/^(AM|PM)$/.test(w) ? w : cap1(w))).join(" ");
+const evById = (id) => S.events[Number(id)];
+const evTitle = (id) => { const e = evById(id); return e ? nice(e.title) : "Event"; };
+const pct = (bps) => Number(bps) / 100 + "%";
+const CBS = 1n, MBA = 2n, ALUMNI = 4n, CLUB_BIT0 = 8n;
+const CLUBS = DEMO.filter((d) => d.role === "club");
+const clubBit = (addr) => { const i = CLUBS.findIndex((c) => same(c.account.address, addr)); return i < 0 ? 0n : 1n << (CLUB_BIT0 + BigInt(i)); };
+function audienceLabel(a) {
+  a = BigInt(a); if (a === 0n) return "Open to the public";
+  const parts = []; if (a & CBS) parts.push("CBS students"); if (a & MBA) parts.push("All MBA students"); if (a & ALUMNI) parts.push("Alumni");
+  CLUBS.forEach((c, i) => { if (a & (1n << (CLUB_BIT0 + BigInt(i)))) parts.push(`${c.name} members`); });
+  return parts.join(" · ") + " only";
+}
+function nameOf(a) {
+  if (!a) return "";
+  const d = DEMO.find((x) => same(x.account.address, a)); if (d) return d.name;
+  if (same(a, EX)) return "Exchange";
+  if (same(a, PLATFORM)) return "C³ platform";
+  return S.issuerNames?.[a.toLowerCase()] || short(a);
+}
+function avatar(a, size = 28) {
+  const d = DEMO.find((x) => same(x.account.address, a));
+  const c = d ? d.color : same(a, PLATFORM) ? "#0A2240" : "#" + a.slice(2, 8); const l = d ? (d.role === "student" ? d.name.split(" ").pop()[0] : d.name[0]) : same(a, PLATFORM) ? "C³" : a.slice(2, 3).toUpperCase();
+  return `<span class="avatar" style="background:${c};width:${size}px;height:${size}px;font-size:${size < 30 ? 11 : 13}px">${l}</span>`;
+}
+let toastT;
+function toast(msg, kind = "", spin = false) {
+  const t = $("toast"); t.innerHTML = (spin ? '<span class="spinner"></span>' : "") + esc(msg); t.className = "show " + kind;
+  clearTimeout(toastT); if (!spin) toastT = setTimeout(() => (t.className = ""), kind === "bad" ? 6000 : 3500);
+}
+function errMsg(e) {
+  const m = [e?.data?.errorName, e?.cause?.data?.errorName, e?.cause?.cause?.data?.errorName, e?.shortMessage, e?.message].filter(Boolean).join(" ");
+  const known = { SoldOut:"This event is sold out.", HoldLimit:"That wallet already holds a ticket for this event. Limit: 1 per wallet.", SaleClosed:"The club has closed sales for this event.",
+    AboveCap:"Resale can't go above face value.", BelowFloor:"That's below the club's resale floor.", NotActive:"That listing is no longer active.", AlreadyWaiting:"You're already in the resale line for this event.", NotWaiting:"You're not in this line.",
+    TransfersLocked:"Tickets can only change hands through the exchange.", NotHolder:"That wallet doesn't hold this ticket.", AlreadyUsed:"This ticket has already been checked in. It's now an attendance badge.",
+    NotStaff:"Only door staff or the issuing club can check tickets in.", NotEligible:"This wallet doesn't have the credential this event requires.", NotIssuer:"Only the issuing club can do that.",
+    TransferWindowClosed:"The club's transfer deadline has passed for this event.", EventIsCancelled:"This event was cancelled.", Voided:"This ticket was voided when the event was cancelled.",
+    SelfCheckInOff:"This event uses staff check-in at the door.", BadVenueCode:"That venue code is expired or wasn't signed by the club or its door staff.", OwnableUnauthorizedAccount:"Only OSA can do that.",
+    TooSoon:"Faucet: one claim per hour.", ERC20InsufficientBalance:"Not enough USDC in this wallet.", ERC20InsufficientAllowance:"USDC approval is too low.", NotOfficial:"Not an official ticket." };
+  for (const k in known) if (m.includes(k)) return known[k];
+  if (/User rejected|denied/i.test(m)) return "Cancelled in your wallet.";
+  return (e?.shortMessage || e?.message || String(e)).split("\n")[0];
+}
+const THEMES = [["#0b1d3a", "#c9a227"], ["#1d4f91", "#b9d9eb"], ["#5a1530", "#e8c6a0"], ["#14532d", "#a7e3c0"], ["#3b2a63", "#d6c8ff"]];
+// Event card art, drawn the same way as the on-chain renderer draws each ticket.
+function eventArt(e) {
+  const [bg, acc] = THEMES[e.theme] || THEMES[0];
+  const price = e.cur.found ? (e.cur.price === 0n ? "FREE RSVP" : usd(e.cur.price) + " USDC") : "SOLD OUT";
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" font-family="Helvetica,Arial,sans-serif"><rect width="640" height="320" rx="18" fill="${bg}"/><rect x="10" y="10" width="620" height="300" rx="12" fill="none" stroke="${acc}" stroke-width="1.5" opacity=".6"/><line x1="478" y1="22" x2="478" y2="298" stroke="${acc}" stroke-width="2" stroke-dasharray="6 6"/><circle cx="478" cy="0" r="16" fill="#fff"/><circle cx="478" cy="320" r="16" fill="#fff"/>
+    <text x="36" y="52" fill="${acc}" font-size="13" letter-spacing="4" font-weight="700">C³ · CAMPUS TICKET</text><text x="36" y="104" fill="#fff" font-size="34" font-weight="800">${esc(e.title)}</text><text x="36" y="140" fill="#fff" font-size="18">${esc(e.venue)}</text>
+    <text x="36" y="206" fill="${acc}" font-size="11" letter-spacing="2">WHEN</text><text x="36" y="230" fill="#fff" font-size="19" font-weight="700">${esc(e.when)}</text>
+    <text x="36" y="274" fill="#fff" font-size="13" opacity=".8">Issued by ${esc(e.issuerName)}</text>
+    <text x="558" y="62" fill="${acc}" font-size="12" letter-spacing="2" text-anchor="middle">TICKET</text><text x="558" y="128" fill="#fff" font-size="22" font-weight="800" text-anchor="middle">${esc(price)}</text><text x="558" y="176" fill="${acc}" font-size="13" font-weight="700" text-anchor="middle">${esc(e.tag)}</text><text x="558" y="232" fill="#fff" font-size="11" opacity=".7" text-anchor="middle">ADMIT ONE</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+const art = new Map();
+async function ticketArt(id, fresh = false) {
+  if (!fresh && art.has(id)) return art.get(id);
+  try {
+    const uri = await read(NET.ticket, ticketAbi, "tokenURI", [BigInt(id)]);
+    const json = JSON.parse(uri.startsWith("data:application/json;base64,") ? atob(uri.split(",")[1]) : decodeURIComponent(uri.split(",")[1]));
+    art.set(id, json.image); return json.image;
+  } catch { return ""; }
+}
+
+// ------------------------------------------------------------------ wallet
+let me = null, wallet = null, persona = 0, role = "student";
+function usePersona(i) {
+  persona = i; const d = DEMO[i];
+  wallet = createWalletClient({ account: d.account, chain, transport: http(NET.rpc) });
+  me = d.account.address; role = d.role;
+  $("personaSel").value = String(i);
+  $("dashNav").hidden = role !== "club"; $("osaNav").hidden = role !== "osa";
+  if (role === "staff") showTab("door");
+  else if (role === "club") showTab("dash");
+  else if (role === "osa") showTab("osa");
+  else if (["door", "dash", "osa"].includes(current)) showTab("wallet");
+  stopVenue(); refresh();
+}
+async function connectInjected() {
+  try {
+    if (!window.ethereum) throw new Error("No wallet found. Install MetaMask or Coinbase Wallet.");
+    const [addr] = await window.ethereum.request({ method: "eth_requestAccounts" });
+    const hex = "0x" + chain.id.toString(16);
+    try { await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: hex }] }); }
+    catch (e) { if (e.code === 4902) await window.ethereum.request({ method: "wallet_addEthereumChain", params: [{ chainId: hex, chainName: NET.name, rpcUrls: [NET.rpc], nativeCurrency: { name:"Ether", symbol:"ETH", decimals:18 } }] }); else throw e; }
+    wallet = createWalletClient({ account: getAddress(addr), chain, transport: custom(window.ethereum) });
+    me = getAddress(addr);
+    role = (await rx("staff", [me])) ? "staff" : (await rx("issuers", [me])) ? "club" : same(await rx("owner"), me) ? "osa" : "student";
+    $("dashNav").hidden = role !== "club"; $("osaNav").hidden = role !== "osa";
+    window.ethereum.on?.("accountsChanged", () => location.reload());
+    $("connectBtn").textContent = short(me); refresh();
+  } catch (e) { toast(errMsg(e), "bad"); }
+}
+async function send(label, req) {
+  toast(label + "…", "", true);
+  const { request } = await pub.simulateContract({ ...req, account: wallet.account });
+  const hash = await wallet.writeContract(request);
+  const r = await pub.waitForTransactionReceipt({ hash });
+  if (r.status !== "success") throw new Error(label + " failed");
+  return r;
+}
+const sx = (label, functionName, args = []) => send(label, { address: EX, abi: exAbi, functionName, args });
+async function ensureUsdc(amount) {
+  if (amount === 0n) return;
+  const a = await read(NET.usdc, erc20Abi, "allowance", [me, EX]);
+  if (a < amount) await send("Approving USDC", { address: NET.usdc, abi: erc20Abi, functionName: "approve", args: [EX, 2n ** 255n] });
+}
+async function ensureNft() {
+  if (!(await read(NET.ticket, ticketAbi, "isApprovedForAll", [me, EX])))
+    await send("Allowing the exchange to hold listed tickets", { address: NET.ticket, abi: ticketAbi, functionName: "setApprovalForAll", args: [EX, true] });
+}
+async function topUp(addr) { // demo only: claim faucet USDC if the wallet is empty
+  const b = await read(NET.usdc, erc20Abi, "balanceOf", [addr]);
+  if (b === 0n) await send("Claiming 1,000 test USDC", { address: NET.usdc, abi: erc20Abi, functionName: "faucet" });
+}
+
+// ------------------------------------------------------------------ state
+let S = { events: [], listings: [], mine: [], bal: {}, prevBal: {}, feed: [], logs: [], issuerNames: {} };
+let current = "events", filter = "";
+async function load() {
+  const [n, count, next, royalty, platformFee] = await Promise.all([rx("eventCount"), rx("listingCount"), read(NET.ticket, ticketAbi, "nextTokenId"), rx("royaltyBps"), rx("platformFeeBps")]);
+  S.royalty = royalty; S.platformFee = platformFee; S.next = next;
+  S.events = await Promise.all([...Array(Number(n)).keys()].map(async (i) => {
+    const id = BigInt(i);
+    const [[e, tiers], cur, mf, waiting, pos, dep, elig] = await Promise.all([rx("eventInfo", [id]), rx("currentTier", [id]), rx("maxFace", [id]), rx("waiting", [id]),
+      me ? rx("waitlistPosition", [id, me]) : 0n, me ? rx("waitlistDeposit", [id, me]) : 0n, me ? rx("eligible", [me, id]) : false]);
+    const key = e.issuer.toLowerCase();
+    if (!S.issuerNames[key]) S.issuerNames[key] = (await rx("issuerName", [e.issuer])) || short(e.issuer);
+    return { id: i, ...e, tiers, cur: { found: cur[0], index: Number(cur[1]), price: cur[2] }, maxFace: mf, waiting, pos, dep, eligible: elig, issuerName: S.issuerNames[key] };
+  }));
+  const [ids, ls] = await rx("activeListings", [0n, count]);
+  S.listings = ids.map((id, i) => ({ id, ...ls[i] }));
+  S.info = new Map();
+  await Promise.all([...Array(Number(next)).keys()].map(async (t) => S.info.set(t, await readTicket(t))));
+  S.mine = me ? (await rx("ticketsOf", [me, 0n, next])).map(Number) : [];
+  S.myBadges = me ? await rx("attendance", [me]) : 0n;
+  const watch = [...DEMO.filter((d) => d.role === "student" || d.role === "club").map((d) => d.account.address), ...(PLATFORM ? [PLATFORM] : [])];
+  if (me && !watch.some((a) => same(a, me))) watch.push(me);
+  S.prevBal = S.bal; S.bal = {};
+  await Promise.all(watch.map(async (a) => { S.bal[a] = { usdc: await read(NET.usdc, erc20Abi, "balanceOf", [a]), held: (await rx("ticketsOf", [a, 0n, next])).length }; }));
+}
+async function loadLogs() {
+  const raw = await pub.getLogs({ address: EX, fromBlock: BigInt(NET.fromBlock || 0), toBlock: "latest" });
+  const logs = [];
+  for (const l of raw) { try { const d = decodeEventLog({ abi: exAbi, data: l.data, topics: l.topics }); logs.push({ ...l, ...d }); } catch {} }
+  S.logs = logs;
+  S.feed = logs.filter((l) => FEED_EVENTS.includes(l.eventName)).reverse().slice(0, 50);
+}
+
+// ------------------------------------------------------------------ render: chrome
+function renderFeed() {
+  const icon = { EventCreated:["✦","#eef2f7"], TicketIssued:["🎟","#e8f1f8"], Listed:["🏷","#fff5e6"], Cancelled:["↩︎","#eef2f7"], Sold:["⇄","#e8f6ef"], WaitlistJoined:["⏳","#efe9fb"], WaitlistLeft:["↩︎","#eef2f7"], CheckedIn:["🏅","#e8f6ef"], EventCancelled:["✕","#fdecea"], IssuerSet:["🏛","#fff5e6"] };
+  $("feed").innerHTML = S.feed.length ? S.feed.map((l) => {
+    const a = l.args; const t = a.tokenId !== undefined ? Number(a.tokenId) : null; const inf = t !== null ? S.info?.get(t) : null;
+    const tk = inf ? `<b>${evTitle(inf.eventId)} ${num(inf.serial)}</b>` : "<b>ticket</b>";
+    const club = (eid) => esc(evById(eid)?.issuerName || "the club");
+    const txt = {
+      EventCreated: () => `${esc(nameOf(a.issuer))} launched <b>${esc(nice(a.title))}</b>, ${a.capacity} tickets`,
+      IssuerSet: () => `OSA ${a.ok ? "approved" : "removed"} <b>${esc(a.name)}</b> as an issuer`,
+      TicketIssued: () => a.paid === 0n ? `${nameOf(a.buyer)} RSVP'd: ${tk}` : `${nameOf(a.buyer)} bought ${tk} for ${usd(a.paid)}. ${club(inf?.eventId)} got ${usd(a.paid - a.platformFee)}, C³ fee ${usd(a.platformFee)}`,
+      Listed: () => `${nameOf(a.seller)} listed ${tk} for ${usd(a.price)}`,
+      Cancelled: () => `Listing for ${tk} cancelled`,
+      Sold: () => `${nameOf(a.buyer)} got ${tk} from ${nameOf(a.seller)} for ${usd(a.price)}. Seller received ${usd(a.price - a.fee)}${a.fee ? `, ${club(inf?.eventId)} royalty ${usd(a.fee)}` : ""}`,
+      WaitlistJoined: () => `${nameOf(a.buyer)} joined the <b>${evTitle(a.eventId)}</b> line at #${a.position}, ${usd(a.deposit)} max deposit held`,
+      WaitlistLeft: () => `${nameOf(a.buyer)} left the <b>${evTitle(a.eventId)}</b> line, ${usd(a.refund)} refunded`,
+      CheckedIn: () => same(a.by, a.holder) ? `${nameOf(a.holder)} self-checked in with ${tk} and earned a badge` : `${nameOf(a.holder)} admitted with ${tk}. Badge earned`,
+      EventCancelled: () => `<b>${evTitle(a.eventId)}</b> cancelled. ${usd(a.refunded)} refunded to holders from the club treasury`,
+    }[l.eventName]();
+    const [ic, bg] = icon[l.eventName];
+    return `<li><span class="ic" style="background:${bg}">${ic}</span><div>${txt}<div class="t">Block ${l.blockNumber}</div></div></li>`;
+  }).join("") : `<li style="color:var(--muted)">No activity yet.</li>`;
+}
+function chip(a, name, sub, opts = {}) {
+  const b = S.bal[a], p = S.prevBal[a]; let delta = "";
+  if (b && p && b.usdc !== p.usdc) { const diff = b.usdc - p.usdc; delta = `<span class="delta show ${diff > 0n ? "up" : "down"}">${diff > 0n ? "+" : "−"}${usd(diff > 0n ? diff : -diff)}</span>`; }
+  return `<div class="wallet-chip ${opts.small ? "small" : ""} ${opts.on ? "on" : ""} ${opts.static ? "club" : ""}" ${opts.p !== undefined ? `data-p="${opts.p}"` : ""}>${avatar(a, opts.small ? 28 : 34)}<div><div class="nm">${esc(name)}</div><div class="sub">${esc(sub)}</div></div>
+    <div class="amt"><b>${b ? usd(b.usdc) : "–"}${delta}</b>${opts.right ? `<span class="sub">${opts.right}</span>` : ""}</div></div>`;
+}
+function renderTop() {
+  const issued = Number(S.next || 0), badges = [...(S.info?.values() || [])].filter((x) => x.checkedIn).length;
+  $("stIssued").textContent = issued; $("stListed").textContent = S.listings.length; $("stBadges").textContent = badges;
+  $("heroArt").innerHTML = S.events.slice(0, 3).reverse().map((e) => `<img src="${eventArt(e)}" alt="">`).join("");
+  if (DEMO.length) {
+    const studs = DEMO.map((d, i) => [d, i]).filter(([d]) => d.role === "student");
+    $("demoIn").innerHTML = `<div class="demo-row"><div class="demo-tag"><span class="live"></span>Students</div>` + studs.map(([d, i]) => { const b = S.bal[d.account.address];
+        return chip(d.account.address, d.name, d.note || short(d.account.address), { p: i, on: i === persona, right: `${b ? b.held : 0} ticket${b && b.held === 1 ? "" : "s"}` }); }).join("") + `</div>
+      <div class="demo-row"><div class="demo-tag">Money goes to</div>` + CLUBS.map((c) => chip(c.account.address, c.name, "Club treasury", { small: true, p: DEMO.indexOf(c), on: DEMO.indexOf(c) === persona })).join("")
+      + (PLATFORM ? chip(PLATFORM, "C³ platform", `${pct(S.platformFee)} of primary sales`, { small: true, static: true }) : "") + `</div>`;
+  }
+  $("bal").innerHTML = me && S.bal[me] && role !== "staff" ? `<b>${usd(S.bal[me].usdc)}</b> USDC<br>${esc(nameOf(me))}` : "";
+}
+
+// ------------------------------------------------------------------ render: events
+function tierLine(e) {
+  if (e.cancelled) return "Cancelled by the club";
+  if (!e.cur.found) return "Sold out";
+  const names = e.tiers.length === 3 ? ["Early Bird", "General", "Day-Of"] : e.tiers.length === 2 ? ["Early Bird", "General"] : [""];
+  const t = e.tiers[e.cur.index]; const left = Number(t.until) - Number(e.sold); const nextT = e.tiers[e.cur.index + 1];
+  if (e.tiers.length === 1) return e.cur.price === 0n ? "Free RSVP · badge on check-in" : "Single price";
+  return `${names[e.cur.index] || "Tier " + (e.cur.index + 1)}: ${left} left at this price${nextT ? `, then ${usd(nextT.price)}` : ""}`;
+}
+function renderEvents() {
+  $("eventsGrid").innerHTML = S.events.length ? S.events.map((e) => {
+    const left = Number(e.capacity) - Number(e.sold); const pc = (Number(e.sold) / Number(e.capacity)) * 100;
+    const resale = S.listings.filter((l) => S.info.get(Number(l.tokenId))?.eventId === e.id);
+    const cheapest = resale.length ? resale.reduce((m, l) => (l.price < m ? l.price : m), resale[0].price) : null;
+    const holding = S.mine.some((t) => S.info.get(t)?.eventId === e.id);
+    const free = e.cur.found && e.cur.price === 0n;
+    let label = free ? "RSVP free" : "Buy ticket", dis = false;
+    if (!me) { label = "Connect to buy"; dis = true; } else if (role !== "student") { label = "Switch to a student"; dis = true; }
+    else if (e.cancelled) { label = "Cancelled"; dis = true; } else if (!e.eligible) { label = "Not eligible"; dis = true; } else if (e.pos > 0n) { label = "In resale line"; dis = true; }
+    else if (!e.open) { label = "Sales closed"; dis = true; } else if (!e.cur.found || left <= 0) { label = "Sold out"; dis = true; } else if (holding) { label = free ? "You're going" : "You have a ticket"; dis = true; }
+    const badge = e.cancelled ? '<span class="badge red">Cancelled</span>' : left <= 0 ? '<span class="badge red">Sold out</span>' : left < Number(e.capacity) * 0.15 ? '<span class="badge amber">Almost gone</span>' : free ? '<span class="badge green">Free</span>' : "";
+    return `<article class="card"><div class="art"><img src="${eventArt(e)}" alt="${esc(nice(e.title))}">${badge}</div>
+      <div class="body"><h3>${esc(nice(e.title))}</h3><div class="meta">${esc(e.venue)}<br>${esc(niceWhen(e.when))}</div>
+      <div class="chips"><span class="pill">${esc(e.issuerName)}</span><span class="pill ${e.eligible || !me || role !== "student" ? "gray" : "amber"}">${esc(audienceLabel(e.audience))}</span>${e.selfCheckIn ? '<span class="pill green">Self check-in</span>' : ""}</div>
+      <div class="meter"><div style="width:${pc}%"></div></div>
+      <div class="row meta"><span>${left} of ${e.capacity} left · ${esc(tierLine(e))}</span><span class="grow"></span>${resale.length ? `<a href="#" data-filter="${e.id}">${resale.length} resale from ${usd(cheapest)}</a>` : e.waiting > 0n ? `<a href="#" data-filter="${e.id}">${e.waiting} in line</a>` : ""}</div>
+      <div class="row"><span class="price">${e.cur.found ? usdOrFree(e.cur.price) : "–"}${e.cur.found && !free ? "<small>USDC</small>" : ""}</span><span class="grow"></span><button class="btn btn-primary" data-buyprimary="${e.id}" data-price="${e.cur.price}" ${dis ? "disabled" : ""}>${label}</button></div></div></article>`;
+  }).join("") : `<div class="empty"><div class="big">No events yet</div>An approved club creates the first one from its dashboard.</div>`;
+}
+
+// ------------------------------------------------------------------ render: marketplace
+async function renderMarket() {
+  const paid = S.events.filter((e) => e.maxFace > 0n);
+  $("filters").innerHTML = [`<button class="chip ${filter === "" ? "on" : ""}" data-filter="">All events</button>`, ...paid.map((e) => `<button class="chip ${filter === String(e.id) ? "on" : ""}" data-filter="${e.id}">${esc(nice(e.title))}</button>`)].join("");
+  const evOf = (l) => S.info.get(Number(l.tokenId))?.eventId;
+  const evs = paid.filter((e) => filter === "" || String(e.id) === filter);
+  $("queueGrid").innerHTML = evs.map((e) => {
+    const ls = S.listings.filter((l) => evOf(l) === e.id); const avail = ls.filter((l) => !same(l.seller, me));
+    const cheapest = avail.length ? avail.reduce((m, l) => (l.price < m ? l.price : m), avail[0].price) : null;
+    const holding = S.mine.some((t) => S.info.get(t)?.eventId === e.id);
+    let btn, note = "", cls = "";
+    const off = (txt) => `<button class="btn btn-primary" disabled>${txt}</button>`;
+    if (!me) btn = off("Connect to join");
+    else if (role !== "student") btn = off("Switch to a student");
+    else if (e.cancelled) btn = off("Event cancelled");
+    else if (!e.eligible) { btn = off("Not eligible"); note = `${audienceLabel(e.audience)}. The same rule applies to resale, so subsidized tickets can't leak outside.`; }
+    else if (e.pos > 0n) { btn = `<button class="btn btn-ghost" data-leave="${e.id}">Leave the line</button>`; note = `You're #${e.pos} in line with a ${usd(e.dep)} max. You pay only the seller's price and get the rest back.`; cls = "me"; }
+    else if (holding) { btn = off("You have a ticket"); note = "Limit: 1 ticket per event."; }
+    else { btn = `<button class="btn btn-primary" data-join="${e.id}">${cheapest !== null ? `Get a ticket now · from ${usd(cheapest)}` : "Join the line"}</button>`; note = cheapest !== null ? "A ticket is listed. Set your max and, if it covers the price, it's yours right away." : `The next ticket listed goes to ${e.waiting > 0n ? `the ${e.waiting} student${e.waiting === 1n ? "" : "s"} ahead of you first, if their max covers it` : "you"}. Leave any time for a full refund.`; }
+    return `<article class="card queue"><div class="body"><div class="row"><h3>${esc(nice(e.title))}</h3><span class="grow"></span><span class="pill gray">Face ${e.tiers.length > 1 ? "up to " : ""}${usd(e.maxFace)}</span></div>
+      <div class="meta">Resale between ${pct(e.floorBps)} of face and face value · ${pct(S.royalty)} to ${esc(e.issuerName)}</div>
+      <div class="qstats"><div><b>${ls.length}</b><span>Listed</span></div><div><b>${e.waiting}</b><span>In line</span></div><div><b>${cheapest !== null ? usd(cheapest) : "–"}</b><span>Lowest price</span></div></div>
+      <div class="qnote ${cls}">${esc(note)}</div><div class="row">${btn}</div></div></article>`;
+  }).join("");
+  const shown = S.listings.filter((l) => evs.some((e) => e.id === evOf(l))).sort((a, b) => (a.price < b.price ? -1 : a.price > b.price ? 1 : 0));
+  if (!shown.length) { $("marketGrid").innerHTML = `<div class="empty"><div class="big">Nothing listed right now</div>When a student lists a ticket, it goes straight to the first eligible person in line.</div>`; return; }
+  const imgs = await Promise.all(shown.map((l) => ticketArt(Number(l.tokenId))));
+  $("marketGrid").innerHTML = shown.map((l, i) => {
+    const inf = S.info.get(Number(l.tokenId)); const face = inf.face;
+    const mine = same(l.seller, me); const offp = face > l.price ? Math.round(Number(((face - l.price) * 100n) / face)) : 0;
+    const right = mine ? `<button class="btn btn-ghost btn-sm" data-cancel="${l.id}">Cancel listing</button>` : `<span class="meta">Goes to next in line</span>`;
+    return `<article class="card"><div class="art"><img src="${imgs[i]}" alt=""><span class="badge ${mine ? "amber" : ""}">${mine ? "Your listing" : "Resale"}</span></div>
+      <div class="body"><div class="row"><h3>${evTitle(inf.eventId)} ${num(inf.serial)}</h3></div>
+      <div class="row meta">${avatar(l.seller, 22)}<span>Listed by ${esc(nameOf(l.seller))}</span></div>
+      <div class="row"><span class="price">${usd(l.price)}</span>${offp ? `<span class="save">${offp}% below face</span>` : `<span class="meta">face value</span>`}<span class="grow"></span>${right}</div></div></article>`;
+  }).join("");
+}
+
+// ------------------------------------------------------------------ render: my tickets
+async function renderWallet() {
+  const grids = ["walletGrid", "myListGrid", "badgeGrid"];
+  if (!me) { $("walletGrid").innerHTML = `<div class="empty"><div class="big">Connect your wallet</div>Your tickets appear here.</div>`; $("myListGrid").innerHTML = $("badgeGrid").innerHTML = ""; return; }
+  if (role !== "student") { $("walletGrid").innerHTML = `<div class="empty"><div class="big">${esc(nameOf(me))}</div>Switch to a student to see their tickets.</div>`; $("myListGrid").innerHTML = $("badgeGrid").innerHTML = ""; return; }
+  const live = S.mine.filter((t) => !S.info.get(t).checkedIn), badges = S.mine.filter((t) => S.info.get(t).checkedIn);
+  const imgs = await Promise.all(live.map((t) => ticketArt(t)));
+  $("walletGrid").innerHTML = live.length ? live.map((t, i) => {
+    const inf = S.info.get(t); const ev = evById(inf.eventId);
+    let actions;
+    if (inf.voided) actions = `<span class="pill gray">Event cancelled · ${usd(inf.face)} refunded</span>`;
+    else if (ev.selfCheckIn) actions = `<button class="btn btn-primary btn-sm" data-selfcheck="${t}">Check in at the venue</button>${inf.face > 0n ? `<button class="btn btn-ghost btn-sm" data-sell="${t}">Sell</button>` : ""}`;
+    else actions = `<button class="btn btn-primary btn-sm" data-pass="${t}">Entry pass</button><button class="btn btn-ghost btn-sm" data-sell="${t}">Sell</button>`;
+    return `<article class="card"><div class="art"><img src="${imgs[i]}" alt=""><span class="badge ${inf.voided ? "red" : "green"}">${inf.voided ? "Voided" : "✓ Verified · yours"}</span></div>
+      <div class="body"><div class="row"><h3>${evTitle(inf.eventId)} ${num(inf.serial)}</h3></div>
+      <div class="meta">${esc(niceWhen(ev.when))} · face value ${usdOrFree(inf.face)}${same(inf.originalBuyer, me) ? "" : ` · bought on resale from ${esc(nameOf(inf.originalBuyer))}`}</div>
+      <div class="actions">${actions}</div></div></article>`;
+  }).join("") : `<div class="empty"><div class="big">No tickets yet</div>Buy one under Events, or join a resale line in the Marketplace.</div>`;
+  const myL = S.listings.filter((l) => same(l.seller, me));
+  const limgs = await Promise.all(myL.map((l) => ticketArt(Number(l.tokenId))));
+  $("myListGrid").innerHTML = myL.length ? myL.map((l, i) => { const inf = S.info.get(Number(l.tokenId)); return `
+    <article class="card"><div class="art"><img src="${limgs[i]}" alt=""><span class="badge amber">Listed</span></div><div class="body">
+    <h3>${evTitle(inf.eventId)} ${num(inf.serial)}</h3><div class="row"><span class="price">${usd(l.price)}</span><span class="grow"></span><button class="btn btn-ghost btn-sm" data-cancel="${l.id}">Cancel listing</button></div></div></article>`; }).join("")
+    : `<div class="empty" style="padding:24px">Nothing listed.</div>`;
+  const bimgs = await Promise.all(badges.map((t) => ticketArt(t)));
+  $("badgeSub").textContent = `${S.myBadges} event${S.myBadges === 1n ? "" : "s"} attended. After check-in, a ticket can never be moved or used again. It stays in your wallet as a permanent badge that a club, bar or sponsor can read to offer perks.`;
+  $("badgeGrid").innerHTML = badges.length ? badges.map((t, i) => { const inf = S.info.get(t); return `<div class="badge-card"><img src="${bimgs[i]}" alt=""><div class="body"><b>${evTitle(inf.eventId)}</b><div class="meta">Badge ${num(inf.serial)} · soulbound</div></div></div>`; }).join("")
+    : `<div class="empty" style="padding:24px;grid-column:1/-1">No badges yet. Check in at an event to earn one.</div>`;
+}
+
+// ------------------------------------------------------------------ render: club dashboard
+function eventStats(e) {
+  const rev = S.logs.filter((l) => l.eventName === "TicketIssued" && Number(l.args.eventId) === e.id);
+  const sold = S.logs.filter((l) => l.eventName === "Sold" && S.info.get(Number(l.args.tokenId))?.eventId === e.id);
+  return { gross: rev.reduce((s, l) => s + l.args.paid, 0n), net: rev.reduce((s, l) => s + l.args.paid - l.args.platformFee, 0n), c3: rev.reduce((s, l) => s + l.args.platformFee, 0n),
+    royalties: sold.reduce((s, l) => s + l.args.fee, 0n), resales: sold.length };
+}
+let openHolders = new Set();
+function renderDash() {
+  if (role !== "club") return;
+  const mine = S.events.filter((e) => same(e.issuer, me));
+  $("dashTitle").textContent = `${nameOf(me)} dashboard`;
+  const treas = S.bal[me]?.usdc ?? 0n;
+  const tot = mine.reduce((a, e) => { const s = eventStats(e); return { net: a.net + s.net, roy: a.roy + s.royalties, sold: a.sold + Number(e.sold), inn: a.inn + Number(e.checkedIn) }; }, { net: 0n, roy: 0n, sold: 0, inn: 0 });
+  const head = `<div class="dash-card"><div class="kpis">
+      <div class="kpi"><b>${usd(treas)}</b><span>Treasury balance</span></div><div class="kpi"><b>${usd(tot.net)}</b><span>Ticket revenue (after C³ ${pct(S.platformFee)})</span></div>
+      <div class="kpi"><b>${usd(tot.roy)}</b><span>Resale royalties (${pct(S.royalty)})</span></div><div class="kpi"><b>${tot.sold ? Math.round((tot.inn / tot.sold) * 100) : 0}%</b><span>Show rate (${tot.inn} of ${tot.sold})</span></div></div>
+      <p class="note">Proceeds land in this wallet the moment a ticket sells. There's nothing to reconcile against Venmo screenshots.</p></div>`;
+  const cards = mine.map((e) => {
+    const st = eventStats(e); const tokens = [...S.info.entries()].filter(([, x]) => x.eventId === e.id);
+    const show = Number(e.sold) ? Math.round((Number(e.checkedIn) / Number(e.sold)) * 100) : 0;
+    const holders = openHolders.has(e.id) ? `<table class="tbl" style="margin-top:12px"><thead><tr><th>Ticket</th><th>Holder</th><th>Face</th><th>Status</th></tr></thead><tbody>${tokens.map(([t, x]) => {
+      const lst = S.listings.find((l) => Number(l.tokenId) === t); const holder = lst ? lst.seller : (S.owners?.get(t) || "");
+      const status = x.voided ? "Refunded" : x.checkedIn ? "Attended (badge)" : lst ? `Listed at ${usd(lst.price)}` : "Valid";
+      return `<tr><td>${num(x.serial)}</td><td>${holder ? `${avatar(holder, 20)} ${esc(nameOf(holder))}` : "–"}</td><td>${usdOrFree(x.face)}</td><td>${status}</td></tr>`; }).join("") || `<tr><td colspan="4" class="meta">No tickets yet</td></tr>`}</tbody></table>` : "";
+    return `<div class="dash-card"><div class="row"><h3 style="margin:0;font-family:var(--serif)">${esc(nice(e.title))}</h3>
+        <span class="pill ${e.cancelled ? "amber" : e.open ? "green" : "gray"}">${e.cancelled ? "Cancelled" : e.open ? "On sale" : "Sales closed"}</span><span class="grow"></span>
+        ${e.cancelled ? "" : `<button class="btn btn-ghost btn-sm" data-toggle="${e.id}" data-open="${e.open ? 0 : 1}">${e.open ? "Close sales" : "Open sales"}</button><button class="btn btn-ghost btn-sm" data-cancelev="${e.id}" style="color:var(--red)">Cancel event</button>`}</div>
+      <div class="meta" style="margin:6px 0 14px">${esc(e.venue)} · ${esc(niceWhen(e.when))} · ${esc(audienceLabel(e.audience))} · resale floor ${pct(e.floorBps)} of face · ${e.selfCheckIn ? "self check-in" : "staff check-in"}${e.transferDeadline > 0n ? ` · resale closes ${new Date(Number(e.transferDeadline) * 1000).toLocaleString()}` : ""}</div>
+      <div class="kpis"><div class="kpi"><b>${e.sold} / ${e.capacity}</b><span>${e.cur.found && e.cur.price === 0n ? "RSVPs" : "Sold"}</span></div><div class="kpi"><b>${usd(st.net)}</b><span>To treasury</span></div>
+        <div class="kpi"><b>${usd(st.royalties)}</b><span>${st.resales} resale${st.resales === 1 ? "" : "s"} · royalties</span></div><div class="kpi"><b>${e.checkedIn} · ${show}%</b><span>Checked in · show rate</span></div></div>
+      <div class="row meta" style="margin-top:12px"><span>Now selling: ${esc(tierLine(e))}</span><span class="grow"></span><span>${e.waiting} in the resale line</span><button class="btn btn-ghost btn-sm" data-holders="${e.id}">${openHolders.has(e.id) ? "Hide" : "Show"} holder list</button></div>
+      ${holders}</div>`;
+  }).join("");
+  $("dashBody").innerHTML = head + (cards || `<div class="empty"><div class="big">No events yet</div>Create your first event. It goes on sale the moment it's on-chain.</div>`);
+}
+function createEventModal() {
+  const today = new Date(); today.setDate(today.getDate() + 21);
+  openModal(`<div class="hd"><div class="eyebrow">New event · standard C³ template</div><h3>Create an event</h3><div class="meta">Settings are written on-chain and anyone can read them. Proceeds go straight to ${esc(nameOf(me))}'s treasury, minus C³'s ${pct(S.platformFee)}.</div></div>
+    <div class="bd">
+      <div class="form-grid"><div class="field"><label>Title</label><input class="input" id="nfTitle" value="Cluster Q Karaoke Night" maxlength="26"></div><div class="field"><label>Venue</label><input class="input" id="nfVenue" value="Arte Cafe, Upper West Side"></div></div>
+      <div class="form-grid"><div class="field"><label>When</label><input class="input" id="nfWhen" value="FRI 12 MAR 2027 · 9 PM"></div><div class="field"><label>Ticket tag</label><input class="input" id="nfTag" value="ADMIT ONE" maxlength="16"></div></div>
+      <div class="field"><label>Price tiers (rise automatically as tickets sell)</label>
+        <div class="tier-row meta"><span>Tier</span><span>Price (USDC, 0 = free)</span><span>Quantity</span></div>
+        ${[["Early Bird", 15, 20], ["General", 20, 40], ["Day-Of", 25, 20]].map(([n, p, q], i) => `<div class="tier-row"><span class="meta" style="align-self:center">${n}</span><input class="input" id="nfP${i}" type="number" min="0" step="0.01" value="${p}"><input class="input" id="nfQ${i}" type="number" min="0" step="1" value="${q}"></div>`).join("")}
+        <div class="note">Leave a quantity at 0 to skip a tier. Capacity is the total.</div></div>
+      <div class="form-grid"><div class="field"><label>Who can buy</label><select class="input" id="nfAud"><option value="1">CBS students only</option><option value="2">All MBA students</option><option value="4">Alumni only</option><option value="${clubBit(me)}">${esc(nameOf(me))} members only</option><option value="0">Open to the public</option></select></div>
+        <div class="field"><label>Resale floor (% of face)</label><input class="input" id="nfFloor" type="number" min="0" max="100" value="50"></div></div>
+      <div class="form-grid"><div class="field"><label>Resale closes (optional)</label><input class="input" id="nfDeadline" type="datetime-local"></div>
+        <div class="field"><label>Door</label><select class="input" id="nfDoor"><option value="0">Staff scan entry passes</option><option value="1">Venue screen, self check-in</option></select></div></div>
+      <div class="field"><label>Ticket colors</label><select class="input" id="nfTheme">${["Navy and gold", "Columbia blue", "Burgundy", "Forest", "Violet"].map((n, i) => `<option value="${i}" ${i === 4 ? "selected" : ""}>${n}</option>`).join("")}</select></div>
+      <div class="actions" style="margin-top:8px"><button class="btn btn-primary" id="nfGo">Create event</button><button class="btn btn-ghost" data-close>Cancel</button></div></div>`);
+  $("nfGo").onclick = () => {
+    const tiers = []; let until = 0;
+    for (let i = 0; i < 3; i++) { const q = Math.floor(Number($("nfQ" + i).value)); if (q > 0) { until += q; tiers.push({ price: parseUnits(String(Number($("nfP" + i).value) || 0), 6), until, endsAt: 0n }); } }
+    if (!tiers.length) return toast("Add at least one tier with a quantity.", "bad");
+    const dl = $("nfDeadline").value ? BigInt(Math.floor(new Date($("nfDeadline").value).getTime() / 1000)) : 0n;
+    const input = { capacity: until, floorBps: Math.round(Math.min(100, Math.max(0, Number($("nfFloor").value))) * 100), transferDeadline: dl, audience: BigInt($("nfAud").value),
+      selfCheckIn: $("nfDoor").value === "1", theme: Number($("nfTheme").value), title: $("nfTitle").value.trim().toUpperCase(), venue: $("nfVenue").value.trim(), when: $("nfWhen").value.trim().toUpperCase(), tag: $("nfTag").value.trim().toUpperCase() };
+    if (!input.title) return toast("Give the event a title.", "bad");
+    closeModal();
+    act(async () => { await sx("Creating event", "createEvent", [input, tiers]); toast(`${nice(input.title)} is live with ${until} tickets.`, "ok"); showTab("events"); });
+  };
+}
+async function cancelEventModal(id) {
+  const e = evById(id); const tokens = [...S.info.values()].filter((x) => x.eventId === e.id && !x.checkedIn && !x.voided);
+  const total = tokens.reduce((s, x) => s + x.face, 0n);
+  openModal(`<div class="hd"><div class="eyebrow" style="color:var(--red)">Cancel event</div><h3>${esc(nice(e.title))}</h3><div class="meta">This can't be undone. The contract will:</div></div>
+    <div class="bd"><ul class="checks"><li><span class="y">•</span>Refund ${usd(total)} face value from ${esc(nameOf(me))}'s treasury to ${tokens.length} current holder${tokens.length === 1 ? "" : "s"}, including anyone whose ticket is listed</li>
+      <li><span class="y">•</span>Return every resale-line deposit (${e.waiting} waiting)</li><li><span class="y">•</span>Void the unused tickets. Badges already earned stay.</li></ul>
+      <p class="note">With a central database the club would have to track down every resale by hand. Here the contract knows the current holder of every ticket.</p>
+      <div class="actions"><button class="btn btn-primary" id="cxGo" style="background:var(--red)">Cancel and refund ${usd(total)}</button><button class="btn btn-ghost" data-close>Keep the event</button></div></div>`);
+  $("cxGo").onclick = () => { closeModal(); act(async () => { await ensureUsdc(total); await sx("Cancelling and refunding", "cancelEvent", [BigInt(id)]); toast(`${nice(e.title)} cancelled. ${usd(total)} refunded to holders.`, "ok"); }); };
+}
+
+// ------------------------------------------------------------------ render: OSA
+async function renderOsa() {
+  if (role !== "osa") return;
+  const latest = new Map(); for (const l of S.logs.filter((l) => l.eventName === "IssuerSet")) latest.set(l.args.issuer.toLowerCase(), l.args);
+  const studs = DEMO.filter((d) => d.role === "student");
+  const creds = await Promise.all(studs.map((d) => rx("credentials", [d.account.address])));
+  const bits = [["CBS student", CBS], ["MBA student", MBA], ["Alumni", ALUMNI], ...CLUBS.map((c, i) => [`${c.name} member`, 1n << (CLUB_BIT0 + BigInt(i))])];
+  $("osaBody").innerHTML = `<div class="dash-card"><h3 style="margin:0 0 10px;font-family:var(--serif)">Approved issuers</h3>
+      <table class="tbl"><thead><tr><th>Club</th><th>Treasury wallet</th><th>Events</th><th></th></tr></thead><tbody>${[...latest.values()].map((a) => `<tr><td>${avatar(a.issuer, 20)} ${esc(a.name)}</td><td>${short(a.issuer)}</td><td>${S.events.filter((e) => same(e.issuer, a.issuer)).length}</td>
+        <td>${a.ok ? `<span class="pill green">Approved</span> <button class="btn btn-ghost btn-sm" data-issuer="${a.issuer}" data-ok="0" data-name="${esc(a.name)}">Revoke</button>` : `<span class="pill gray">Revoked</span> <button class="btn btn-ghost btn-sm" data-issuer="${a.issuer}" data-ok="1" data-name="${esc(a.name)}">Approve</button>`}</td></tr>`).join("")}</tbody></table>
+      <div class="form-grid" style="margin-top:14px"><input class="input" id="isAddr" placeholder="Club treasury address 0x…"><div class="row"><input class="input" id="isName" placeholder="Club name"><button class="btn btn-primary" id="isGo">Approve</button></div></div></div>
+    <div class="dash-card"><h3 style="margin:0 0 4px;font-family:var(--serif)">Student credentials</h3><p class="note" style="margin-top:0">Soulbound: stored against the wallet by the contract and never transferable. Events check them on every sale and resale.</p>
+      <table class="tbl"><thead><tr><th>Wallet</th>${bits.map(([n]) => `<th>${esc(n)}</th>`).join("")}<th></th></tr></thead><tbody>${studs.map((d, i) => `<tr data-row="${d.account.address}"><td>${avatar(d.account.address, 20)} ${esc(d.name)}</td>
+        ${bits.map(([, b]) => `<td><input type="checkbox" data-bit="${b}" ${creds[i] & b ? "checked" : ""}></td>`).join("")}<td><button class="btn btn-ghost btn-sm" data-savecred="${d.account.address}">Save</button></td></tr>`).join("")}</tbody></table></div>`;
+  $("isGo").onclick = () => { const a = $("isAddr").value.trim(), n = $("isName").value.trim(); if (!isAddress(a) || !n) return toast("Enter a valid address and a name.", "bad"); act(async () => { await sx("Approving issuer", "setIssuer", [a, true, n]); toast(`${n} can now issue tickets.`, "ok"); }); };
+}
+
+let busy = false;
+async function refresh() {
+  if (!EX) { $("eventsGrid").innerHTML = `<div class="empty"><div class="big">Contracts not deployed</div>Run <code>npm run demo</code>.</div>`; return; }
+  try {
+    await load(); await loadLogs();
+    S.owners = new Map(); await Promise.all([...S.info.keys()].map(async (t) => { try { S.owners.set(t, await read(NET.ticket, ticketAbi, "ownerOf", [BigInt(t)])); } catch {} }));
+    renderTop(); renderEvents(); renderFeed(); renderDash(); await renderOsa(); await renderMarket(); await renderWallet();
+  } catch (e) { console.error(e); toast(errMsg(e), "bad"); }
+}
+async function act(fn) {
+  if (busy) return; busy = true;
+  try { await fn(); } catch (e) { console.error(e); toast(errMsg(e), "bad"); }
+  finally { busy = false; await refresh(); }
+}
+
+// ------------------------------------------------------------------ modals
+function openModal(html) { $("modal").innerHTML = `<button class="x" data-close>×</button>` + html; $("scrim").classList.add("show"); }
+function closeModal() { $("scrim").classList.remove("show"); clearInterval(passTimer); stopSelfScan(); }
+$("scrim").addEventListener("click", (e) => { if (e.target.id === "scrim" || e.target.closest("[data-close]")) closeModal(); });
+
+async function reveal(tokenId, headline, sub, eyebrow = "✓ Confirmed on-chain") {
+  art.delete(tokenId);
+  const [img, owner, inf] = await Promise.all([ticketArt(tokenId, true), read(NET.ticket, ticketAbi, "ownerOf", [BigInt(tokenId)]), readTicket(tokenId)]);
+  const ev = evById(inf.eventId);
+  openModal(`<div class="hd"><div class="eyebrow" style="color:var(--green)">${eyebrow}</div><h3>${headline}</h3><div class="meta">${sub}</div></div>
+    <div class="bd"><div class="ticket-hero"><img src="${img}" alt=""></div>
+    <div class="proof">
+      <div class="pr"><span class="k">${inf.checkedIn ? "Badge" : "Ticket"}</span><span class="v">${esc(nice(ev.title))} ${num(inf.serial)}</span></div>
+      <div class="pr"><span class="k">Current owner</span><span class="v"><span class="ok-dot">●</span> ${same(owner, me) ? "You" : esc(nameOf(owner))} (${short(owner)})</span></div>
+      <div class="pr"><span class="k">Issued by</span><span class="v">${esc(ev.issuerName)} on C³ · token ${tokenId}</span></div>
+      <div class="pr"><span class="k">Face value</span><span class="v">${usdOrFree(inf.face)}${inf.checkedIn ? " · now soulbound" : " · resale capped here"}</span></div>
+    </div>
+    <div class="actions" style="margin-top:18px">${inf.checkedIn ? "" : ev.selfCheckIn ? "" : `<button class="btn btn-primary" data-pass="${tokenId}">Show entry pass</button>`}<button class="btn btn-ghost" data-close data-go="wallet">Go to My tickets</button></div></div>`);
+}
+
+function wtpModal(id) {
+  const e = evById(id); const mf = Number(formatUnits(e.maxFace, 6));
+  const avail = S.listings.filter((l) => S.info.get(Number(l.tokenId))?.eventId === e.id && !same(l.seller, me));
+  const cheapest = avail.length ? avail.reduce((m, l) => (l.price < m ? l.price : m), avail[0].price) : null;
+  openModal(`<div class="hd"><div class="eyebrow">Resale line</div><h3>${esc(nice(e.title))}</h3><div class="meta">Deposit the most you'd pay, up to face value (${usd(e.maxFace)}). You pay only the seller's price and the rest comes back in the same transaction. Leave any time for a full refund.</div></div>
+    <div class="bd"><div class="field"><label for="wtp">Your max price (held as a deposit)</label><div class="money"><span>$</span><input class="input" id="wtp" type="number" min="1" max="${mf}" step="0.01" value="${mf}"></div></div>
+    <div class="quick">${[1, 0.8, 0.65].map((k) => `<button class="chip" data-wtp="${(mf * k).toFixed(2)}">${k === 1 ? "Face value" : Math.round(k * 100) + "% of face"} · ${usd(parseUnits((mf * k).toFixed(2), 6))}</button>`).join("")}</div>
+    <div class="note" id="wtpNote"></div>
+    <div class="actions" style="margin-top:18px"><button class="btn btn-primary" id="wtpGo">Join the line</button><button class="btn btn-ghost" data-close>Cancel</button></div></div>`);
+  const check = () => { const v = Number($("wtp").value); const ok = v > 0 && v <= mf + 1e-9; $("wtpGo").disabled = !ok;
+    const dep = ok ? parseUnits(v.toFixed(2), 6) : 0n;
+    $("wtpNote").innerHTML = !ok ? `Between $0.01 and ${usd(e.maxFace)}.` : cheapest !== null && cheapest <= dep ? `A ticket is listed at ${usd(cheapest)}. You'll get it right away and ${usd(dep - cheapest)} comes back.`
+      : `You'll get the next ticket listed at ${usd(dep)} or less once everyone ahead of you who offered enough is served. If a ticket is listed above your max, people behind you who offered more can take it, but you keep your place.`;
+    $("wtpGo").textContent = cheapest !== null && cheapest <= dep ? `Get the ticket · ${usd(cheapest)}` : `Join the line · ${usd(dep)} deposit`; };
+  $("wtp").oninput = check; check();
+  $("modal").querySelectorAll("[data-wtp]").forEach((b) => (b.onclick = () => { $("wtp").value = b.dataset.wtp; check(); }));
+  $("wtpGo").onclick = () => { const dep = parseUnits(Number($("wtp").value).toFixed(2), 6); closeModal(); act(async () => {
+    if (DEMO.length) await topUp(me);
+    await ensureUsdc(dep);
+    const r = await sx("Joining the resale line", "joinWaitlist", [BigInt(id), dep]);
+    const sold = exLogs(r).find((d) => d.eventName === "Sold");
+    if (!sold) { const j = exLogs(r).find((d) => d.eventName === "WaitlistJoined"); return toast(`You're #${j ? j.args.position : "?"} in line. ${usd(dep)} deposit held until a ticket you can cover is listed.`, "ok"); }
+    toast("Swap complete", "ok");
+    await refresh(); await reveal(Number(sold.args.tokenId), "You got the ticket!", `You paid ${usd(sold.args.price)} to ${esc(nameOf(sold.args.seller))}, ${usd(dep - sold.args.price)} of your deposit came back, and the ticket came to you in the same transaction.`);
+  }); };
+}
+
+function sellModal(t) {
+  const inf = S.info.get(t); const ev = evById(inf.eventId);
+  const floor = (inf.face * BigInt(ev.floorBps)) / 10000n;
+  const f = Number(formatUnits(inf.face, 6)), lo = Number(formatUnits(floor, 6)), fee = Number(S.royalty) / 10000;
+  const line = ev.waiting;
+  openModal(`<div class="hd"><div class="eyebrow">List for resale</div><h3>${esc(nice(ev.title))} ${num(inf.serial)}</h3><div class="meta">Set a price from ${usd(floor)} (${esc(ev.issuerName)}'s floor, ${pct(ev.floorBps)} of face) up to the face value you paid (${usd(inf.face)}). ${line > 0n ? `<b>${line} student${line === 1n ? " is" : "s are"} in line</b>. It goes to the first whose max covers your price.` : "It goes to the first student who joins the line."}</div></div>
+    <div class="bd"><div class="field"><label for="px">Your price</label><div class="money"><span>$</span><input class="input" id="px" type="number" min="${lo}" max="${f}" step="0.01" value="${f}"></div></div>
+    <div class="quick">${[1, 0.9, 0.75, 0.5].filter((k) => f * k >= lo - 1e-9).map((k) => `<button class="chip" data-px="${(f * k).toFixed(2)}">${k === 1 ? "Face value" : Math.round((1 - k) * 100) + "% off"} · ${usd(parseUnits((f * k).toFixed(2), 6))}</button>`).join("")}</div>
+    <div class="note" id="pxNote"></div>
+    <div class="actions" style="margin-top:18px"><button class="btn btn-primary" id="doList">List ticket</button><button class="btn btn-ghost" data-close>Cancel</button></div></div>`);
+  const check = () => { const v = Number($("px").value); const ok = v >= lo - 1e-9 && v <= f + 1e-9 && v > 0; $("doList").disabled = !ok;
+    $("pxNote").innerHTML = v > f ? `Max is ${usd(inf.face)}: no profit off classmates.` : v < lo ? `Min is ${usd(floor)}. The floor stops "$1 here, the rest on Venmo" deals.` : `${v < f ? `${Math.round((1 - v / f) * 100)}% below face value. ` : ""}You receive <b>${usd(parseUnits((v * (1 - fee)).toFixed(2), 6))}</b>; ${fee * 100}% goes to ${esc(ev.issuerName)}.`; };
+  $("px").oninput = check; check();
+  $("modal").querySelectorAll("[data-px]").forEach((b) => (b.onclick = () => { $("px").value = b.dataset.px; check(); }));
+  $("doList").onclick = () => { const v = $("px").value; closeModal(); act(async () => {
+    await ensureNft();
+    const r = await sx("Listing ticket", "list", [BigInt(t), parseUnits(Number(v).toFixed(2), 6)]);
+    const sold = exLogs(r).find((d) => d.eventName === "Sold");
+    if (sold) toast(`Sold instantly to ${nameOf(sold.args.buyer)}, first eligible in line. You received ${usd(sold.args.price - sold.args.fee)}.`, "ok");
+    else toast(`Listed for $${Number(v).toFixed(2)}. The first student in line whose max covers it gets it.`, "ok");
+  }); };
+}
+
+// Entry pass: holder signs "ticket + holder + time" every 15s. Staff verify the signature, the current
+// on-chain owner, and that it's under 60s old, so screenshots and forwarded passes fail.
+let passTimer, lastPass = "";
+const passMsg = (id, holder, ts) => `C3 entry pass\nticket:${id}\nholder:${holder}\ntime:${ts}`;
+async function makePass(t) {
+  const ts = Math.floor(Date.now() / 1000);
+  const sig = await wallet.signMessage({ account: wallet.account, message: passMsg(t, me, ts) });
+  return `C3X1|${chain.id}|${EX}|${t}|${me}|${ts}|${sig}`;
+}
+const qrUrl = (txt) => QRCode.toDataURL(txt, { margin: 1, width: 520, errorCorrectionLevel: "M", color: { dark: "#0A2240", light: "#ffffff" } });
+async function passModal(t) {
+  const inf = S.info.get(t);
+  openModal(`<div class="hd"><div class="eyebrow">Entry pass</div><h3>${evTitle(inf.eventId)} ${num(inf.serial)}</h3><div class="meta">Show this at the door. It refreshes every 15 seconds and only works from the wallet that holds the ticket. Door staff also check your CBS ID if the event requires it.</div></div>
+    <div class="bd"><div class="qr"><img id="qrImg" alt="Entry pass QR code"><div class="ring" id="qrRing">Signing…</div></div>
+    <div class="actions" style="justify-content:center"><button class="btn btn-ghost btn-sm" id="copyPass">Copy pass code</button></div></div>`);
+  let left = 0;
+  const tick = async () => {
+    if (left <= 0) { try { lastPass = await makePass(t); $("qrImg").src = await qrUrl(lastPass); left = 15; } catch (e) { toast(errMsg(e), "bad"); clearInterval(passTimer); } }
+    const r = $("qrRing"); if (r) r.textContent = `Refreshes in ${left--}s · signed by ${nameOf(me)}`;
+  };
+  clearInterval(passTimer); await tick(); passTimer = setInterval(tick, 1000);
+  $("copyPass").onclick = () => { navigator.clipboard?.writeText(lastPass); toast("Pass code copied"); };
+}
+
+// ------------------------------------------------------------------ door: staff scan
+async function verifyPass(raw) {
+  const out = { ok: false, checks: [], tokenId: null, holder: null };
+  const p = (raw || "").trim().split("|");
+  if (p[0] !== "C3X1" || p.length !== 7) { out.reason = "Not a C³ ticket pass"; return out; }
+  const [, cid, ex, id, holder, ts, sig] = p;
+  out.tokenId = Number(id); out.holder = holder;
+  const c = (ok, label) => { out.checks.push([ok, label]); return ok; };
+  if (!c(Number(cid) === chain.id && same(ex, EX), "Issued by this C³ exchange")) { out.reason = "Wrong exchange or network"; return out; }
+  const age = Math.floor(Date.now() / 1000) - Number(ts);
+  const sigOk = await verifyMessage({ address: holder, message: passMsg(id, holder, ts), signature: sig }).catch(() => false);
+  c(sigOk, "Signed by the holder's wallet");
+  c(age <= 60 && age >= -10, age > 60 ? `Pass is ${age}s old, expired (screenshot?)` : `Fresh pass (${Math.max(age, 0)}s old)`);
+  let inf, owner;
+  try { [inf, owner] = await Promise.all([readTicket(id), read(NET.ticket, ticketAbi, "ownerOf", [BigInt(id)])]); } catch {}
+  c(!!inf && inf.issuedAt > 0n && !inf.voided, inf?.voided ? "Voided: the event was cancelled" : "Official ticket");
+  c(!!owner && same(owner, holder), owner && !same(owner, holder) ? `Holder no longer owns it (now ${nameOf(owner)})` : "Holder owns this ticket right now");
+  if (inf) { const ev = evById(inf.eventId); const ok = await rx("eligible", [holder, BigInt(inf.eventId)]); c(ok, ok ? `Credential: ${audienceLabel(ev.audience)}` : `Missing credential (${audienceLabel(ev.audience)})`); }
+  c(!!inf && !inf.checkedIn, inf?.checkedIn ? "Already used. Do not admit" : "Not used yet");
+  out.inf = inf; out.ok = out.checks.every(([k]) => k);
+  out.reason = out.ok ? "Admit" : out.checks.find(([k]) => !k)?.[1];
+  return out;
+}
+const canDoor = (ev) => role === "staff" || (role === "club" && ev && same(ev.issuer, me));
+async function showVerdict(raw) {
+  const v = await verifyPass(raw); const el = $("verdict");
+  const ev = v.inf ? evById(v.inf.eventId) : null; const img = v.tokenId != null && v.inf?.issuedAt ? await ticketArt(v.tokenId, true) : "";
+  el.className = "verdict " + (v.ok ? "ok" : "bad");
+  el.innerHTML = `<div class="eyebrow" style="color:${v.ok ? "var(--green)" : "var(--red)"}">${v.ok ? "Valid ticket" : "Do not admit"}</div>
+    <div class="big">${v.ok ? "✓ " + esc(nice(ev.title)) + " " + num(v.inf.serial) : "✗ " + esc(v.reason || "Invalid")}</div>
+    ${v.holder ? `<div class="row meta">${avatar(v.holder, 22)}<span>${esc(nameOf(v.holder))} · ${short(v.holder)}</span></div>` : ""}
+    <ul class="checks">${v.checks.map(([k, l]) => `<li><span class="${k ? "y" : "n"}">${k ? "✓" : "✗"}</span>${esc(l)}</li>`).join("")}</ul>
+    ${img ? `<img src="${img}" style="border-radius:12px;margin:6px 0 14px" alt="">` : ""}
+    ${v.ok ? `<button class="btn btn-primary" id="admitBtn" ${canDoor(ev) ? "" : "disabled"}>${canDoor(ev) ? "Admit &amp; check in" : "Switch to Door staff to check in"}</button>` : ""}`;
+  const b = $("admitBtn");
+  if (b) b.onclick = () => act(async () => {
+    await sx("Checking in", "checkIn", [BigInt(v.tokenId), v.holder]);
+    toast(`${nameOf(v.holder)} admitted. The ticket is now an attendance badge.`, "ok");
+    const stamped = await ticketArt(v.tokenId, true);
+    el.className = "verdict ok";
+    el.innerHTML = `<div class="eyebrow" style="color:var(--green)">Checked in</div><div class="big">✓ Admitted</div>
+      <div class="row meta">${avatar(v.holder, 22)}<span>${esc(nameOf(v.holder))} · ${esc(nice(ev.title))} ${num(v.inf.serial)}</span></div>
+      <p class="meta">The ticket is marked used on-chain and is now ${esc(nameOf(v.holder))}'s Proof-of-Attendance badge. It can't be scanned again, resold or moved.</p>
+      <img src="${stamped}" style="border-radius:12px;margin-top:10px" alt="">`;
+  });
+}
+function scanLoop(video, prefix, onCode) {
+  const cv = document.createElement("canvas"); const ctx = cv.getContext("2d", { willReadFrequently: true }); let on = true;
+  const loop = async () => {
+    if (!on) return;
+    if (video.videoWidth) { cv.width = video.videoWidth; cv.height = video.videoHeight; ctx.drawImage(video, 0, 0); const d = ctx.getImageData(0, 0, cv.width, cv.height); const code = jsQR(d.data, d.width, d.height);
+      if (code?.data?.startsWith(prefix)) { await onCode(code.data); await new Promise((r) => setTimeout(r, 2500)); } }
+    requestAnimationFrame(loop);
+  };
+  loop(); return () => (on = false);
+}
+let stream, stopScan;
+$("camBtn").onclick = async () => {
+  if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; stopScan?.(); $("camBtn").textContent = "Start camera"; $("scanbox").querySelector("video")?.remove(); $("scanIdle").hidden = false; return; }
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    const v = document.createElement("video"); v.playsInline = true; v.muted = true; v.srcObject = stream; await v.play();
+    $("scanIdle").hidden = true; $("scanbox").prepend(v); $("scanbox").insertAdjacentHTML("beforeend", '<div class="frame"></div><div class="laser"></div>');
+    $("camBtn").textContent = "Stop camera"; stopScan = scanLoop(v, "C3X1|", showVerdict);
+  } catch { toast("Camera not available here. Paste the pass code instead.", "bad"); }
+};
+$("pasteBtn").onclick = () => showVerdict($("paste").value);
+$("demoScanBtn").onclick = () => { if (!lastPass) return toast("Open a student's Entry pass first, then switch to Door staff.", "bad"); $("paste").value = lastPass; showVerdict(lastPass); };
+
+// ------------------------------------------------------------------ door: venue screen + self check-in
+// The venue screen shows a code signed by door staff or the club every 15s. A student scans it and the
+// contract checks the signature and that the code is under 60s old, then marks their ticket used.
+let venueTimer, lastVenue = localStorage.getItem("c3-venue") || "";
+const venueHash = (eventId, ts) => keccak256(encodeAbiParameters(parseAbiParameters("address, uint256, uint256, uint64"), [EX, BigInt(chain.id), BigInt(eventId), BigInt(ts)]));
+function stopVenue() { clearInterval(venueTimer); venueTimer = null; }
+function renderVenue() {
+  const evs = S.events.filter((e) => e.selfCheckIn && !e.cancelled);
+  if (!evs.length) { $("doorVenue").innerHTML = `<div class="empty"><div class="big">No self check-in events</div>A club turns on the venue screen when it creates a free or high-volume event.</div>`; return; }
+  const usable = evs.filter(canDoor);
+  $("doorVenue").innerHTML = `<div class="dash-card" style="text-align:center"><div class="row" style="justify-content:center;gap:12px"><label class="meta" for="venueEv">Event</label><select class="input" id="venueEv" style="width:auto">${evs.map((e) => `<option value="${e.id}">${esc(nice(e.title))}</option>`).join("")}</select></div>
+    ${usable.length ? `<div class="qr" style="margin-top:10px"><img id="venueQr" alt="Venue check-in code" style="width:340px;height:340px"><div class="ring" id="venueRing">Signing…</div></div>
+      <div style="font-family:var(--serif);font-size:24px">Scan to check in</div><div class="meta">Open C³ → My Tickets → Check in at the venue. No staff needed.</div>`
+    : `<p class="meta" style="margin-top:18px">Switch to Door staff or the issuing club to run the venue screen. The code must be signed by one of them.</p>`}</div>`;
+  if (!usable.length) return;
+  let left = 0;
+  const tick = async () => {
+    if (left <= 0) {
+      const id = Number($("venueEv")?.value); if (Number.isNaN(id)) return stopVenue();
+      if (!canDoor(evById(id))) { $("venueRing").textContent = "This wallet can't sign codes for that event."; return; }
+      const ts = Math.floor(Date.now() / 1000);
+      const sig = await wallet.signMessage({ account: wallet.account, message: { raw: venueHash(id, ts) } });
+      lastVenue = `C3V1|${chain.id}|${EX}|${id}|${ts}|${sig}`; localStorage.setItem("c3-venue", lastVenue);
+      $("venueQr").src = await qrUrl(lastVenue); left = 15;
+    }
+    const r = $("venueRing"); if (r) r.textContent = `New code in ${left--}s · signed by ${nameOf(me)} · valid 60s`;
+  };
+  stopVenue(); tick(); venueTimer = setInterval(tick, 1000);
+  $("venueEv").onchange = () => { left = 0; tick(); };
+}
+let selfStream, stopSelf;
+function stopSelfScan() { selfStream?.getTracks().forEach((t) => t.stop()); selfStream = null; stopSelf?.(); }
+function selfCheckModal(t) {
+  const inf = S.info.get(t);
+  openModal(`<div class="hd"><div class="eyebrow">Self check-in</div><h3>${evTitle(inf.eventId)} ${num(inf.serial)}</h3><div class="meta">Scan the rotating code on the venue screen. The contract checks it was signed by the club or its staff in the last 60 seconds, then turns your ticket into an attendance badge.</div></div>
+    <div class="bd"><div class="scanbox" id="selfBox" style="aspect-ratio:4/3"><div id="selfIdle"><div style="font-family:var(--serif);font-size:20px;color:#fff">Camera off</div></div></div>
+    <div class="actions" style="margin-top:12px"><button class="btn btn-primary" id="selfCam">Scan venue screen</button>${DEMO.length ? `<button class="btn btn-ghost" id="selfDemo">Use the code on the venue screen (demo)</button>` : ""}</div></div>`);
+  const go = (code) => { const p = code.split("|"); if (p[0] !== "C3V1" || p.length !== 6 || Number(p[3]) !== inf.eventId) return toast("That's not this event's venue code.", "bad");
+    closeModal(); act(async () => {
+      await sx("Checking in", "selfCheckIn", [BigInt(t), BigInt(p[4]), p[5]]);
+      await refresh(); await reveal(t, "You're checked in!", "Your ticket is now a permanent, non-transferable Proof-of-Attendance badge.", "✓ Badge earned");
+    }); };
+  $("selfCam").onclick = async () => {
+    try { selfStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+      const v = document.createElement("video"); v.playsInline = true; v.muted = true; v.srcObject = selfStream; await v.play();
+      $("selfIdle").hidden = true; $("selfBox").prepend(v); stopSelf = scanLoop(v, "C3V1|", async (c) => go(c)); }
+    catch { toast("Camera not available here.", "bad"); }
+  };
+  if ($("selfDemo")) $("selfDemo").onclick = () => { lastVenue = localStorage.getItem("c3-venue") || lastVenue; if (!lastVenue) return toast("Open Door → Venue screen as Door staff first.", "bad"); go(lastVenue); };
+}
+
+// ------------------------------------------------------------------ events + nav
+let doorMode = "scan";
+function showTab(t) {
+  current = t;
+  document.querySelectorAll("#nav button").forEach((b) => b.classList.toggle("on", b.dataset.tab === t));
+  ["events", "market", "wallet", "door", "dash", "osa"].forEach((k) => ($("tab-" + k).hidden = k !== t));
+  if (t === "door" && doorMode === "venue") renderVenue(); else stopVenue();
+}
+$("doorSeg").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; doorMode = b.dataset.mode;
+  $("doorSeg").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+  $("doorScan").hidden = doorMode !== "scan"; $("doorVenue").hidden = doorMode !== "venue";
+  if (doorMode === "venue") renderVenue(); else stopVenue(); };
+$("newEventBtn").onclick = () => createEventModal();
+$("personaSel").onchange = (e) => usePersona(Number(e.target.value));
+document.addEventListener("click", (e) => {
+  const go = e.target.closest("[data-go]"); if (go) { e.preventDefault(); showTab(go.dataset.go); document.querySelector("main").scrollIntoView({ behavior: "smooth" }); }
+  const nb = e.target.closest("#nav button"); if (nb) return showTab(nb.dataset.tab);
+  const wc = e.target.closest(".wallet-chip[data-p]"); if (wc) return usePersona(Number(wc.dataset.p));
+  const fl = e.target.closest("[data-filter]"); if (fl) { e.preventDefault(); filter = fl.dataset.filter; showTab("market"); return renderMarket(); }
+  const hb = e.target.closest("[data-holders]"); if (hb) { const id = Number(hb.dataset.holders); openHolders.has(id) ? openHolders.delete(id) : openHolders.add(id); return renderDash(); }
+  const b = e.target.closest("[data-buyprimary],[data-join],[data-leave],[data-cancel],[data-sell],[data-pass],[data-selfcheck],[data-toggle],[data-cancelev],[data-issuer],[data-savecred]"); if (!b) return;
+  if (b.dataset.pass !== undefined) return passModal(Number(b.dataset.pass));
+  if (b.dataset.sell !== undefined) return sellModal(Number(b.dataset.sell));
+  if (b.dataset.selfcheck !== undefined) return selfCheckModal(Number(b.dataset.selfcheck));
+  if (b.dataset.join !== undefined) return wtpModal(Number(b.dataset.join));
+  if (b.dataset.cancelev !== undefined) return cancelEventModal(Number(b.dataset.cancelev));
+  if (b.dataset.toggle !== undefined) return act(async () => { const open = b.dataset.open === "1"; await sx(open ? "Opening sales" : "Closing sales", "setSaleOpen", [BigInt(b.dataset.toggle), open]); toast(open ? "Sales open." : "Sales closed.", "ok"); });
+  if (b.dataset.issuer !== undefined) return act(async () => { const ok = b.dataset.ok === "1"; await sx(ok ? "Approving issuer" : "Revoking issuer", "setIssuer", [b.dataset.issuer, ok, b.dataset.name]); toast(`${b.dataset.name} ${ok ? "approved" : "revoked"}.`, "ok"); });
+  if (b.dataset.savecred !== undefined) return act(async () => {
+    const row = document.querySelector(`[data-row="${b.dataset.savecred}"]`); let bits = 0n; row.querySelectorAll("[data-bit]").forEach((c) => { if (c.checked) bits |= BigInt(c.dataset.bit); });
+    await sx("Saving credentials", "setCredentials", [[b.dataset.savecred], bits]); toast(`Credentials saved for ${nameOf(b.dataset.savecred)}.`, "ok"); });
+  if (b.dataset.buyprimary !== undefined) return act(async () => {
+    const price = BigInt(b.dataset.price);
+    if (DEMO.length && price > 0n) await topUp(me);
+    await ensureUsdc(price);
+    const r = await sx(price === 0n ? "Reserving your spot" : "Buying ticket", "buyPrimary", [BigInt(b.dataset.buyprimary)]);
+    const log = exLogs(r).find((d) => d.eventName === "TicketIssued");
+    toast(price === 0n ? "You're on the list" : "Ticket purchased", "ok");
+    if (log) { await refresh(); await reveal(Number(log.args.tokenId), price === 0n ? "You're going!" : "You got the ticket!", price === 0n ? "A free, numbered ticket is in your wallet. Check in at the venue screen to earn the badge." : `A brand-new ticket was created for you. ${esc(evById(log.args.eventId).issuerName)} received ${usd(log.args.paid - log.args.platformFee)} and C³ ${usd(log.args.platformFee)}.`); }
+  });
+  if (b.dataset.leave !== undefined) return act(async () => { await sx("Leaving the line", "leaveWaitlist", [BigInt(b.dataset.leave)]); toast("You left the line. Deposit refunded.", "ok"); });
+  if (b.dataset.cancel !== undefined) return act(async () => { await sx("Cancelling listing", "cancel", [BigInt(b.dataset.cancel)]); toast("Listing cancelled. The ticket is back in your wallet.", "ok"); });
+});
+
+// ------------------------------------------------------------------ boot
+if (DEMO.length) {
+  $("demo").hidden = false; $("personaSel").hidden = false; $("demoScanBtn").hidden = false;
+  const groups = [["student", "Students"], ["staff", "Door"], ["club", "Clubs"], ["osa", "School"]];
+  $("personaSel").innerHTML = groups.map(([r, label]) => `<optgroup label="${label}">${DEMO.map((d, i) => d.role === r ? `<option value="${i}">${esc(d.name)}</option>` : "").join("")}</optgroup>`).join("");
+  usePersona(0);
+} else {
+  $("connectBtn").hidden = false; $("connectBtn").onclick = connectInjected; refresh();
+}
+pub.watchBlockNumber({ onBlockNumber: () => { if (!busy) refresh(); }, poll: true, pollingInterval: 2000 });
+</script>
+</body>
+
+</html>
