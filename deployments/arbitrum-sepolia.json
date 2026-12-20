@@ -1,0 +1,17 @@
+{
+  "network": "arbitrum-sepolia",
+  "chainId": 421614,
+  "usdc": "0xA398D5f4699615160e8Db92861434064Dd278652",
+  "renderer": "0xEa5938A6901deF38A1E656541f6804F92efA28F3",
+  "osa": "0x62550DeC20C6e73F3B7E83eaCf6EF224C98655c0",
+  "ticket": "0x5666abE4BAa69FB88a9f4ADDA4135Fc0dc46ce40",
+  "fromBlock": 339182844,
+  "exchange": "0xeb7148Af2a65480dB67945417d92B49e6d04E880",
+  "clubs": {
+    "ExBo": "0x612498A0c0c2Ac2d7144dF3F2aC82A1217272F68",
+    "Snow Sports Club": "0x13c534142a34FC11A489154ebc7448cdcBfc5383",
+    "Wine Society": "0x84a7603272172Ed7AD20c240089DCE3b6b96d182"
+  },
+  "sampleStudent": "0x6f198eeAADeb2fd180bb1D72d8b08fFa4eE2A3cf",
+  "sampleBuyTx": "0xd8c937565543d76ab89605f3586453ad759555118421b51c105e2269be82cfb2"
+}

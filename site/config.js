@@ -7,7 +7,9 @@ window.C3_CONFIG = {
     "arbitrum-sepolia": {
       chainId: 421614, name: "Arbitrum Sepolia", rpc: "https://sepolia-rollup.arbitrum.io/rpc",
       explorer: "https://sepolia.arbiscan.io",
-      ticket: "", exchange: "", usdc: "", fromBlock: 0,
+      ticket: "0x5666abE4BAa69FB88a9f4ADDA4135Fc0dc46ce40", exchange: "0xeb7148Af2a65480dB67945417d92B49e6d04E880",
+      usdc: "0xA398D5f4699615160e8Db92861434064Dd278652", fromBlock: 339182844,
+      platform: { name: "C³ platform", address: "0x62550DeC20C6e73F3B7E83eaCf6EF224C98655c0" },
     },
     local: {
       chainId: 421614, name: "Local copy of Arbitrum Sepolia", rpc: "http://127.0.0.1:8545", explorer: "",

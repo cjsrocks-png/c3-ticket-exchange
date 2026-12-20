@@ -4,6 +4,17 @@ A decentralized campus ticket exchange and Proof-of-Attendance protocol, piloted
 OSA-approved clubs launch NFT tickets from a standard template, with proceeds going straight to the club treasury. Students resell at or below face value through a first-come line, and every ticket becomes a soulbound attendance badge after check-in.
 Network: Arbitrum (Arbitrum Sepolia for testing). The demo runs on a local copy of Arbitrum Sepolia with ABX's real contracts. USDC here is play money.
 
+## Live on Arbitrum Sepolia
+| Contract | Arbiscan |
+|---|---|
+| C³ exchange (sales, resale line, check-in, clubs, credentials) | https://sepolia.arbiscan.io/address/0xeb7148Af2a65480dB67945417d92B49e6d04E880 |
+| C3 Campus Tickets (ABX ERC-721, on-chain art) | https://sepolia.arbiscan.io/address/0x5666abE4BAa69FB88a9f4ADDA4135Fc0dc46ce40 |
+| Ticket renderer | https://sepolia.arbiscan.io/address/0xEa5938A6901deF38A1E656541f6804F92efA28F3 |
+| Test USDC (faucet) | https://sepolia.arbiscan.io/address/0xA398D5f4699615160e8Db92861434064Dd278652 |
+| Sample purchase: Gala ticket #001 | https://sepolia.arbiscan.io/tx/0xd8c937565543d76ab89605f3586453ad759555118421b51c105e2269be82cfb2 |
+
+Three OSA-approved clubs (ExBo, Snow Sports Club, Wine Society) each created their events on-chain. All addresses are in `deployments/arbitrum-sepolia.json`. To use the live contracts from the site, run `npm run site` and open http://localhost:5173/?net=arbitrum-sepolia with MetaMask on Arbitrum Sepolia.
+
 ## Run the demo
 Run each command in its own terminal, in order:
 
@@ -55,7 +66,7 @@ Running `npm run demo` again gives a clean slate. Switch wallets with the menu a
 | Tests | `test/exchange.test.js` |
 
 ## Not built yet
-Guest +1 tickets, email wallets with a gas paymaster, separate SBT contracts (credentials are a soulbound registry inside the exchange), and loyalty perks. Nothing is deployed to a public network yet.
+Guest +1 tickets, email wallets with a gas paymaster, separate SBT contracts (credentials are a soulbound registry inside the exchange), and loyalty perks. 
 
 Logo: `site/brand/mark.svg` is an original placeholder C³ monogram.
 

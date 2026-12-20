@@ -1,1 +1,1 @@
-Object.assign(window.C3_CONFIG.networks.local, { ticket: "0xeEd7A4Da55Ee1E44a492b4692a00D72D137051a4", exchange: "0xeeB87AcfaA0F42C3C899C761c3e2d1de23d54C0A", usdc: "0xB8A4Dd27754D19d187359aeBC3C0172Cf4455137", fromBlock: 339167775 });
+Object.assign(window.C3_CONFIG.networks.local, { ticket: "0xB0977A9b888d796eC8603aeac25d761673276266", exchange: "0x5ea567E283a0EAbd8377153c6245223BdA5bAE46", usdc: "0xbD31F44e13513761fC784D17D6ddDa63f9D5259F", fromBlock: 339176288 });

@@ -20,4 +20,5 @@ deck/*
 !deck/video/
 deck/video/*
 !deck/video/CBS_Ticket_Exchange_Infomercial.mp4
-deploy/
+deploy/initcode/
+deploy-address.txt

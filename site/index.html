@@ -480,6 +480,7 @@ async function ticketArt(id, fresh = false) {
 // ------------------------------------------------------------------ wallet
 let me = null, wallet = null, persona = 0, role = "student";
 function usePersona(i) {
+  if (busy) { $("personaSel").value = String(persona); return toast("Wait for the current transaction to finish before switching wallets."); }
   persona = i; const d = DEMO[i];
   wallet = createWalletClient({ account: d.account, chain, transport: http(NET.rpc) });
   me = d.account.address; role = d.role;
@@ -716,7 +717,7 @@ function renderDash() {
   const mine = S.events.filter((e) => same(e.issuer, me));
   $("dashTitle").textContent = `${nameOf(me)} dashboard`;
   const treas = S.bal[me]?.usdc ?? 0n;
-  const tot = mine.reduce((a, e) => { const s = eventStats(e); return { net: a.net + s.net, roy: a.roy + s.royalties, sold: a.sold + Number(e.sold), inn: a.inn + Number(e.checkedIn) }; }, { net: 0n, roy: 0n, sold: 0, inn: 0 });
+  const tot = mine.filter((e) => !e.cancelled).reduce((a, e) => { const s = eventStats(e); return { net: a.net + s.net, roy: a.roy + s.royalties, sold: a.sold + Number(e.sold), inn: a.inn + Number(e.checkedIn) }; }, { net: 0n, roy: 0n, sold: 0, inn: 0 });
   const head = `<div class="dash-card"><div class="kpis">
       <div class="kpi"><b>${usd(treas)}</b><span>Treasury balance</span></div><div class="kpi"><b>${usd(tot.net)}</b><span>Ticket revenue (after C³ ${pct(S.platformFee)})</span></div>
       <div class="kpi"><b>${usd(tot.roy)}</b><span>Resale royalties (${pct(S.royalty)})</span></div><div class="kpi"><b>${tot.sold ? Math.round((tot.inn / tot.sold) * 100) : 0}%</b><span>Show rate (${tot.inn} of ${tot.sold})</span></div></div>
@@ -805,7 +806,7 @@ async function refresh() {
   } catch (e) { console.error(e); toast(errMsg(e), "bad"); }
 }
 async function act(fn) {
-  if (busy) return; busy = true;
+  if (busy) return toast("Still finishing the last transaction. Try again in a moment."); busy = true;
   try { await fn(); } catch (e) { console.error(e); toast(errMsg(e), "bad"); }
   finally { busy = false; await refresh(); }
 }
@@ -1013,6 +1014,7 @@ function selfCheckModal(t) {
   const go = (code) => { const p = code.split("|"); if (p[0] !== "C3V1" || p.length !== 6 || Number(p[3]) !== inf.eventId) return toast("That's not this event's venue code.", "bad");
     closeModal(); act(async () => {
       await sx("Checking in", "selfCheckIn", [BigInt(t), BigInt(p[4]), p[5]]);
+      toast("Checked in. Badge earned.", "ok");
       await refresh(); await reveal(t, "You're checked in!", "Your ticket is now a permanent, non-transferable Proof-of-Attendance badge.", "✓ Badge earned");
     }); };
   $("selfCam").onclick = async () => {
